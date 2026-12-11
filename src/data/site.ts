@@ -97,22 +97,9 @@ export const navigation: NavSection[] = [
     ],
   },
   {
-    label: "Tools",
-    // The website builder's own home lists its tools.
-    href: "/website-builder/",
-    description: "The tools Coders Mill builds.",
-    items: [
-      {
-        label: "Website builder",
-        href: "/website-builder/",
-        description: "Build and style Astro websites from ready-made blocks.",
-      },
-    ],
-  },
-  {
     label: "Resources",
     href: "/resources/",
-    description: "Reading, documentation, and code.",
+    description: "Reading, documentation, tools, and code.",
     items: [
       {
         label: "Blog",
@@ -123,6 +110,11 @@ export const navigation: NavSection[] = [
         label: "Docs",
         href: "/docs/",
         description: "Documentation for the Coders Mill tools.",
+      },
+      {
+        label: "Website builder",
+        href: "/website-builder/",
+        description: "Build and style Astro websites from ready-made blocks.",
       },
       {
         label: "Discord",
