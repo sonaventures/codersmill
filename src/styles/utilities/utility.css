@@ -1,0 +1,24 @@
+/*
+ * Custom Tailwind utilities.
+ *
+ * word-spacing-*: the space between words, from tightest to widest, like
+ * tracking-* for the space between letters. The steps are added to the
+ * font's own space (about 0.25em), so tightest still leaves a gap. Any
+ * length works too: word-spacing-[0.4em]. The Typography Builder offers the
+ * same steps (src/data/website-builder/typography-builder.js) and writes
+ * the variables themselves, so they are always output (static), not only
+ * when a class uses them.
+ */
+@theme static {
+  --word-spacing-tightest: -0.15em;
+  --word-spacing-tighter: -0.1em;
+  --word-spacing-tight: -0.05em;
+  --word-spacing-normal: normal;
+  --word-spacing-wide: 0.05em;
+  --word-spacing-wider: 0.1em;
+  --word-spacing-widest: 0.2em;
+}
+
+@utility word-spacing-* {
+  word-spacing: --value(--word-spacing-*, [length]);
+}

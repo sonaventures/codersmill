@@ -113,6 +113,20 @@ export const typographyFonts = {
   "var(--font-space-mono)": "Space Mono",
 };
 
+/**
+ * The word-spacing-* utility's steps, as in src/styles/utilities/utility.css.
+ * The builders write the theme variable, so the steps can be retuned there.
+ */
+export const wordSpacingScale = {
+  tightest: "-0.15em",
+  tighter: "-0.1em",
+  tight: "-0.05em",
+  normal: "normal",
+  wide: "0.05em",
+  wider: "0.1em",
+  widest: "0.2em",
+};
+
 export const typographyProperties = [
   {
     key: "font-family",
@@ -162,6 +176,17 @@ export const typographyProperties = [
       Object.entries(defaultTheme.letterSpacing).map(([name, spacing]) => [
         spacing,
         `tracking-${name} (${spacing})`,
+      ]),
+    ),
+  },
+  {
+    key: "word-spacing",
+    label: "Word spacing",
+    placeholder: "e.g. 0.1em",
+    presets: Object.fromEntries(
+      Object.entries(wordSpacingScale).map(([name, spacing]) => [
+        `var(--word-spacing-${name})`,
+        `word-spacing-${name} (${spacing})`,
       ]),
     ),
   },
@@ -328,7 +353,7 @@ export function validateTypographyValue(key, value) {
     valid = /^#(?:[\da-f]{3}|[\da-f]{4}|[\da-f]{6}|[\da-f]{8})$/i.test(value);
   } else {
     const length = /^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)$/;
-    if (key === "letter-spacing") {
+    if (key === "letter-spacing" || key === "word-spacing") {
       valid =
         value === "normal" ||
         /^-?(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em)$/.test(value) ||

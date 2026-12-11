@@ -11,6 +11,7 @@ import {
   typographyCss,
   validateSectionId,
   validateTypographyValue,
+  wordSpacingScale,
 } from "./typography-builder.js";
 
 test("empty settings preserve existing typography", () => {
@@ -321,4 +322,25 @@ test("menu headers take their own typography", async () => {
   assert.ok(
     typographyElements.indexOf("menuHeader") > typographyElements.indexOf("a"),
   );
+});
+
+test("word spacing offers the word-spacing-* steps from utility.css", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(
+    new URL("../../styles/utilities/utility.css", import.meta.url),
+    "utf8",
+  );
+  for (const [name, spacing] of Object.entries(wordSpacingScale)) {
+    assert.ok(css.includes(`--word-spacing-${name}: ${spacing};`), name);
+    assert.doesNotThrow(() =>
+      validateTypographyValue("word-spacing", `var(--word-spacing-${name})`),
+    );
+  }
+  for (const value of ["0.3em", "-2px", "normal", "0"])
+    assert.doesNotThrow(() => validateTypographyValue("word-spacing", value));
+  for (const value of ["5%", "wide", "var(--word-spacing-huge)", "1em; color:red"])
+    assert.throws(() => validateTypographyValue("word-spacing", value));
+  const config = createTypography();
+  config.defaults = { p: { "word-spacing": "var(--word-spacing-wide)" } };
+  assert.match(typographyCss(config), /word-spacing: var\(--word-spacing-wide\);/);
 });
