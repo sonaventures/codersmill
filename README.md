@@ -331,3 +331,11 @@ in `astro.config.mjs`. Resources › Docs in the menu links to it, and
 | `src/styles/utilities/base.css`   | Base styles and the `max-w-site` and corner radius defaults                              |
 | `src/components/blocks/`          | The block libraries                                                                      |
 | `scripts/website-builder/`        | The font installer and the builder's tests                                               |
+
+## License
+
+The code is released under the [MIT License](LICENSE): use it, change it, and
+share it, keeping the copyright notice. The CodersMill and Coders Mill names
+and logos are not covered by the license; please don't use them to suggest
+that Coders Mill made or endorses your project. The Flowbite and FlyonUI
+blocks in `src/components/blocks/` keep their own licenses.
