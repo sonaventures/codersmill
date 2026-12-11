@@ -125,6 +125,12 @@ export const navigation: NavSection[] = [
         description: "Documentation for the Coders Mill tools.",
       },
       {
+        label: "Discord",
+        href: "/resources/discord/",
+        description:
+          "Join the Coders Mill community: ask questions, share what you're building, and get help.",
+      },
+      {
         label: "Public GitHub",
         href: "https://github.com/sonaventures",
         description: "Coders Mill's public code on GitHub.",
