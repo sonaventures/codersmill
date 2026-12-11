@@ -172,7 +172,7 @@ export const navigation: NavSection[] = [
 // The button beside the menu: sign-in to EmDash's admin (the blog's CMS),
 // through Cloudflare Access.
 export const loginLink = {
-  label: "Login",
+  label: "Log in",
   href: "/_emdash/admin",
 } as const;
 
