@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Website Builder Cheatsheet</title>
+<style>
+  @page { size: Letter; margin: 0.45in 0.5in; }
+  :root { --ink:#1c2230; --muted:#5b6475; --line:#d9dee7; --blue:#103b9f; --soft:#eef2fb; --orange:#fe5935; --green:#3f8f2b; }
+  * { box-sizing: border-box; }
+  body { font: 8.6pt/1.38 "Inter","Helvetica Neue",Arial,sans-serif; color: var(--ink); margin: 0; }
+  header { display:flex; justify-content:space-between; align-items:flex-end; border-bottom: 2.5px solid var(--blue); padding-bottom: 5px; margin-bottom: 9px; }
+  h1 { font-size: 19pt; margin: 0; letter-spacing: -0.02em; color: var(--blue); }
+  header p { margin: 0; color: var(--muted); font-size: 8.4pt; text-align: right; }
+  .cols { column-count: 2; column-gap: 0.3in; }
+  section { break-inside: avoid; margin: 0 0 9px; }
+  h2 { font-size: 10.2pt; margin: 0 0 4px; color: var(--blue); display:flex; align-items:center; gap:6px; }
+  h2 .n { background: var(--blue); color:#fff; border-radius: 50%; width: 16px; height: 16px; font-size: 8pt; display:inline-flex; align-items:center; justify-content:center; flex: none; }
+  p { margin: 0 0 4px; }
+  ol, ul { margin: 0 0 4px; padding-left: 15px; }
+  li { margin: 0 0 1.5px; }
+  code { font: 7.9pt/1.2 "JetBrains Mono","DejaVu Sans Mono",monospace; background: var(--soft); padding: 0 3px; border-radius: 3px; color: #0d2f80; white-space: nowrap; }
+  pre { font: 7.9pt/1.35 "JetBrains Mono","DejaVu Sans Mono",monospace; background: var(--soft); padding: 5px 7px; border-radius: 4px; margin: 0 0 5px; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 2.5px 4px; border-bottom: 1px solid var(--line); }
+  th { font-size: 7.6pt; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border-bottom: 1.5px solid var(--ink); }
+  td:first-child { white-space: nowrap; }
+  .btn { font-weight: 650; background: #fff; border: 1px solid var(--blue); color: var(--blue); border-radius: 3px; padding: 0 3px; white-space: nowrap; }
+  .tip { border-left: 3px solid var(--orange); background: #fff3ef; padding: 4px 7px; border-radius: 0 4px 4px 0; margin: 0 0 5px; }
+  .tip b { color: #b83a1c; }
+  .ok { border-left-color: var(--green); background: #eff8ec; }
+  .ok b { color: var(--green); }
+  .muted { color: var(--muted); }
+  .flow { display:flex; flex-wrap:wrap; gap:3px; align-items:center; margin: 0 0 9px; font-size: 8.2pt; }
+  .flow span { background: var(--soft); border: 1px solid #c9d4ee; border-radius: 10px; padding: 1px 7px; font-weight: 600; color: #0d2f80; }
+  .flow i { color: var(--muted); font-style: normal; }
+  table.wrap td:first-child { white-space: normal; width: 52%; }
+  table.wrap code { white-space: normal; }
+  .page2 { break-before: page; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Website Builder — Cheatsheet</h1>
+  <p>CodersMill · <code>localhost:4321/website-builder/</code><br>Full docs at <code>/docs/website-builder/</code></p>
+</header>
+
+<div class="flow">
+  <span>1 Colors</span><i>→</i><span>2 Fonts</span><i>→</i><span>3 Theme Builder</span><i>→</i><span>4 Typography</span><i>→</i><span>Display Blocks</span><i>→</i><span>5 Page Builder</span><i>→</i><span>6 Component Styling</span><i>→</i><span>7 Site Nav</span>
+</div>
+
+<div class="cols">
+
+<section>
+  <h2><span class="n">0</span>Start up</h2>
+<pre>npm install      # once, and after upgrading packages
+npm run dev      # then open localhost:4321/website-builder/</pre>
+  <ul>
+    <li>Use <b>Chrome or Edge</b>. The tools save files through the browser, which only works on <code>localhost</code> or HTTPS.</li>
+    <li>When asked, click <span class="btn">Choose project folder</span> and pick the folder that contains <code>src</code>. Nothing is uploaded.</li>
+    <li>The workspace shows the <b>Builder guide</b> beside the tool. Drag the handle to resize it, double-click to reset. <b>Open tool in a new tab</b> gives the tool the whole window.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>What each tool saves</h2>
+  <table>
+    <tr><th>Tool</th><th>Writes to</th></tr>
+    <tr><td>Add custom colors</td><td><code>src/styles/themes/colors.css</code></td></tr>
+    <tr><td>Add custom fonts</td><td><code>fonts.css</code> (via <code>npm run fonts:add</code>)</td></tr>
+    <tr><td>Theme Builder</td><td><code>theme-groups.json</code>, <code>groups.css</code>, <code>sitewide.css</code></td></tr>
+    <tr><td>Typography Builder</td><td><code>sitewide.css</code> and theme groups</td></tr>
+    <tr><td>Display Blocks</td><td class="muted">Nothing (preview only)</td></tr>
+    <tr><td>Page Builder</td><td><code>src/pages/&lt;page&gt;.astro</code> (+ copies)</td></tr>
+    <tr><td>Component Styling</td><td>The component file in <code>src/components/</code></td></tr>
+    <tr><td>Site Nav / Form Builder</td><td class="muted">Nothing (live drafts)</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="n">1</span>Add custom colors</h2>
+  <ul>
+    <li>Adds 11-shade OKLCH families (50–950) to <code>colors.css</code>, e.g. <code>--color-smartblue-700</code>.</li>
+    <li>Type a family in, or import a <code>.txt</code>/<code>.css</code> file with lines like <code>--color-ocean-50: oklch(97% 0.01 240);</code>.</li>
+    <li>A family still used in <code>src</code>, <code>public</code> or a saved group can't be removed. Tailwind's own colors are never changed.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">2</span>Add custom fonts</h2>
+  <p>Enter Google Font names, copy the command it builds and run it:</p>
+<pre>npm run fonts:add -- outfit playfair-display</pre>
+  <p>Then <b>restart the dev server</b>. The fonts appear in the Typography Builder.</p>
+</section>
+
+<section>
+  <h2><span class="n">3</span>Theme Builder</h2>
+  <p>A <b>theme group</b> holds light and dark colors for 8 areas. Click any element in the preview to jump to its color control.</p>
+  <table>
+    <tr><th>Area</th><th>Class it creates</th></tr>
+    <tr><td>Page</td><td><code>sg-&lt;group&gt;-page</code></td></tr>
+    <tr><td>Hero</td><td><code>sg-&lt;group&gt;-hero</code></td></tr>
+    <tr><td>Sections 1–6</td><td><code>sg-&lt;group&gt;-section-1</code> … <code>-6</code></td></tr>
+    <tr><td>Header / footer</td><td><code>sw-header</code>, <code>sw-footer</code> (sitewide)</td></tr>
+  </table>
+  <ul>
+    <li><b>Area colors</b>: background, border, shadow, then <code>p</code>, <code>h1</code>–<code>h4</code>, strong, em, code, labels, fields, focus, blockquote, <code>hr</code>.</li>
+    <li><b>Accents 1–3</b> per area, for buttons and action links. Each has background, border, text, shadow, hover/focus and active colors.</li>
+    <li><b>Cards 01–03 and the subsection</b> have their own text colors and their own Accent 1 and 2.</li>
+    <li><b>Also in a group</b>: corner radii, content widths and the SVG icon types.</li>
+    <li><b>Theme default</b> means "inherit from the area".</li>
+  </ul>
+  <p>
+    <span class="btn">Save to project</span> updates the group.
+    <span class="btn">Save as new</span> creates a new group.
+    <span class="btn">Save to sitewide.css</span> saves the Global CTA 01–03, header, footer and site width.
+    <span class="btn">Import JSON</span> loads exported groups.
+  </p>
+</section>
+
+<section>
+  <h2><span class="n">4</span>Typography Builder</h2>
+  <ul>
+    <li>Set font, size, weight, line height, letter spacing, case and color for headings, paragraphs and more.</li>
+    <li><b>Site-wide</b> defaults go to <code>sitewide.css</code>. <b>Per-area</b> typography is saved with the theme group into <code>groups.css</code>.</li>
+    <li><b>Accent 1–3</b> set the accent buttons' font. <b>Menu header</b> sets the top-level menu links (<code>menu-header</code>). <b>Input label / text</b> set the form fields.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Display Blocks <span class="muted" style="font-weight:400;font-size:8pt">(preview)</span></h2>
+  <ul>
+    <li>Browse every block in <code>src/components/blocks/</code> and filter by name.</li>
+    <li>The floating <b>Theme Group Picker</b> sets the group, the area (Hero or Section 01–06) and light/dark mode.</li>
+    <li><b>Reload the page after saving a new group.</b> It reads <code>groups.css</code>.</li>
+  </ul>
+</section>
+
+</div>
+
+<div class="page2 cols">
+
+<section>
+  <h2><span class="n">5</span>Page Builder</h2>
+  <ol>
+    <li><span class="btn">Choose project folder</span>.</li>
+    <li>Pick the <b>Header</b> and <b>Footer</b>: the site's own, none, or a header/footer component.</li>
+    <li>Optional: <b>Load an existing page</b> → <span class="btn">Load page</span> to edit one made with the builder.</li>
+    <li>Enter a <b>Page name</b>. The file path shows underneath.</li>
+    <li><b>Page theme group</b> wraps the page in <code>sg-&lt;group&gt;-page</code>.</li>
+    <li>For each component: choose it from <b>Available components</b>, optionally give it a <b>Section ID</b> (for <code>/page/#pricing</code> links) and a <b>Theme group</b> (a hero or section class), then click <span class="btn">Add component</span>.</li>
+    <li>Reorder them under <b>Components in page order</b>.</li>
+    <li><span class="btn">Create page</span>, or <b>Update page</b> for a loaded page. An existing page is never overwritten.</li>
+  </ol>
+  <div class="tip"><b>Make a copy</b> (or "Save a copy before adding") saves the component under a new name and folder. Style the copy, and the original and other pages stay unchanged.</div>
+  <p class="muted">Each component is wrapped in a <code>&lt;section&gt;</code>. Components with slots, unsupported props, or their own layout (whole pages) can't be added.</p>
+</section>
+
+<section>
+  <h2><span class="n">6</span>Component Styling</h2>
+  <ol>
+    <li><span class="btn">Choose project folder</span>.</li>
+    <li>In the palette's <b>Setup</b> tab, pick a <b>Page</b> (optional), the <b>Component</b>, and the <b>Theme group</b> and <b>Mode</b> to preview with. These two only affect the preview.</li>
+    <li>Click any element in the component: a button, heading, card, icon or SVG.</li>
+    <li>In the <b>Element</b> tab, pick a preset style or type classes. The <b>Elements</b> tab lists everything, filterable by kind.</li>
+    <li><span class="btn">Save component</span> writes the file, or <span class="btn">Discard</span>. The palette can be dragged and collapsed (–).</li>
+  </ol>
+  <div class="tip"><b>Saving changes every page that uses the component.</b> For one page only, make a copy in the Page Builder first.</div>
+</section>
+
+<section>
+  <h2>Marker classes <span class="muted" style="font-weight:400;font-size:8pt">(what the blocks call each element)</span></h2>
+  <table>
+    <tr><th>Marker</th><th>Marks</th></tr>
+    <tr><td><code>cta-anchor</code></td><td>The main call-to-action link</td></tr>
+    <tr><td><code>accent-anchor</code></td><td>Other button links, and text links with an icon</td></tr>
+    <tr><td><code>button</code></td><td>A <code>&lt;button&gt;</code> styled as a button</td></tr>
+    <tr><td><code>button-icon</code> · <code>anchor-icon</code></td><td>An icon in a button / in a text link</td></tr>
+    <tr><td><code>nav-icon</code> · <code>icon</code></td><td>An icon in a menu / any other small icon</td></tr>
+    <tr><td><code>card</code></td><td>A repeated box (features, testimonials)</td></tr>
+    <tr><td><code>subsection</code></td><td>A single bordered box, or a box in a card</td></tr>
+  </table>
+  <p class="muted">Applying a style in Component Styling replaces the marker.</p>
+</section>
+
+<section>
+  <h2>Useful classes</h2>
+  <table class="wrap">
+    <tr><th>Class</th><th>Does</th></tr>
+    <tr><td><code>bg-accent-01-01</code>, <code>-02</code>, <code>-03</code></td><td>Accent 1/2/3 button (follows the area and card)</td></tr>
+    <tr><td><code>bg-cta-01</code> … <code>-03</code></td><td>Sitewide CTA button colors</td></tr>
+    <tr><td><code>bg-canvas-01-card-02</code></td><td>Makes a box Card 02</td></tr>
+    <tr><td><code>bg-canvas-01-subsection</code></td><td>Makes a box the subsection</td></tr>
+    <tr><td><code>text-ink-01-highlight</code></td><td>The area's highlight text color</td></tr>
+    <tr><td><code>svg</code>, <code>svg-2</code>, <code>nav-svg</code>, <code>button-svg</code>, <code>anchor-svg</code></td><td>SVG icon types (fill, stroke, hover, active). They color the shapes inside too.</td></tr>
+    <tr><td><code>rounded-section</code> / <code>-card</code> / <code>-subsection</code> / <code>-accent</code> / <code>-cta</code></td><td>The group's corner radii</td></tr>
+    <tr><td><code>max-w-site</code></td><td>The site's content width</td></tr>
+  </table>
+  <p class="muted">The <code>01</code> tokens take their colors from whatever theme group class the component sits in. Icons can also be Iconify classes, e.g. <code>icon-[tabler--arrow-right]</code>.</p>
+</section>
+
+<section>
+  <h2><span class="n">7</span>Site Nav and Form Builder</h2>
+  <p>Live drafts of a header menu (links, submenus, alignment, styles) and a sample form. <b>They don't save.</b></p>
+</section>
+
+<section>
+  <h2>Good habits</h2>
+  <div class="tip ok"><b>Commit theme saves on their own</b> (<code>groups.css</code>, <code>theme-groups.json</code>, <code>sitewide.css</code>) as "Save the latest theme group styles from the Theme Builder".</div>
+  <ul>
+    <li>Export your groups as JSON now and then. That's an easy backup.</li>
+    <li>Saving in the Theme Builder or Component Styling doesn't reload the page, so you keep your place.</li>
+    <li>After changing packages: <code>npm install</code>, restart <code>npm run dev</code>, and check with <code>npm test</code> and <code>npm run build</code>.</li>
+    <li>The Cloudflare build fails on any page that errors, including the Component Styling preview pages.</li>
+  </ul>
+</section>
+
+</div>
+</body>
+</html>
