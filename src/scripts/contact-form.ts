@@ -1,7 +1,7 @@
 // The email forms marked data-contact-form (the front page's hero and
-// Contact Us): send to /api/contact without leaving the page, and show the
+// Contact Us): send to /api/resend without leaving the page, and show the
 // answer in the form's [data-contact-status]. Without JavaScript the form
-// still posts, and /api/contact sends the browser back to the form.
+// still posts, and /api/resend sends the browser back to the form.
 for (const form of document.querySelectorAll<HTMLFormElement>(
   "form[data-contact-form]",
 )) {
