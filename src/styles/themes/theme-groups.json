@@ -5465,11 +5465,11 @@
             "background": "transparent",
             "border": "theme",
             "shadow": "theme",
-            "accent1": "var(--color-limecream-300)",
-            "accent1Hover": "var(--color-limecream-100)",
+            "accent1": "var(--color-radioactive-500)",
+            "accent1Hover": "var(--color-radioactive-300)",
             "accent1Border": "transparent",
             "accent1HoverBorder": "transparent",
-            "accent1Text": "var(--color-radioactive-950)",
+            "accent1Text": "var(--color-radioactive-50)",
             "accent1HoverText": "var(--color-radioactive-900)",
             "accent1Shadow": "theme",
             "accent1ActiveBorder": "theme",
@@ -5932,7 +5932,7 @@
             "anchorSvgStrokeActive": "theme"
           },
           "section3": {
-            "background": "theme",
+            "background": "var(--color-radioactive-50)",
             "border": "theme",
             "shadow": "theme",
             "accent1": "theme",
@@ -9587,13 +9587,13 @@
         "page": {
           "h1": {
             "font-family": "var(--font-jetbrains-mono)",
-            "font-size": "3.75rem",
+            "font-size": "1.5rem",
             "font-weight": "700",
             "letter-spacing": "-0.025em"
           },
           "h2": {
-            "font-family": "var(--font-roboto-condensed)",
-            "font-size": "2.25rem",
+            "font-family": "var(--font-jetbrains-mono)",
+            "font-size": "1.5rem",
             "font-weight": "500",
             "letter-spacing": "0.025em"
           },
@@ -9622,6 +9622,14 @@
           },
           "h3": {
             "font-size": "1.5rem"
+          }
+        },
+        "section2": {
+          "h2": {
+            "font-family": "var(--font-jetbrains-mono)",
+            "font-size": "1.875rem",
+            "letter-spacing": "-0.025em",
+            "font-weight": "700"
           }
         }
       },
