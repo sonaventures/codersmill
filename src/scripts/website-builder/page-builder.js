@@ -155,6 +155,14 @@ function report(error) {
   status.textContent = error instanceof Error ? error.message : String(error);
 }
 
+// The file a save writes. The page name gives it, except for the home page
+// (index.astro): once loaded, its name is only its title, and it is always
+// saved back to index.astro.
+const targetSlug = () =>
+  loadedSlug === "index"
+    ? (pageSlug(name.value), "index")
+    : pageSlug(name.value);
+
 function updatePath() {
   if (!name.value.trim()) {
     name.setCustomValidity("");
@@ -162,7 +170,7 @@ function updatePath() {
     return;
   }
   try {
-    const slug = pageSlug(name.value);
+    const slug = targetSlug();
     name.setCustomValidity("");
     const updating = loadedSlug && slug === loadedSlug;
     path.textContent = `File: src/pages/${slug}.astro · Route: ${pageRoute(slug)}${
@@ -944,7 +952,7 @@ form.addEventListener("submit", async (event) => {
   setBusy(true);
   createdLink.hidden = true;
   try {
-    const slug = pageSlug(name.value);
+    const slug = targetSlug();
     const assignments = selected.map(
       ({ component, values, sectionId, styleClass }) => {
         const typed = Object.create(null);
