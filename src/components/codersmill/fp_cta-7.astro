@@ -1,13 +1,33 @@
 <div>
   <div class="py-8 px-4 mx-auto max-w-site sm:py-16 lg:px-6">
     <div class="mx-auto max-w-screen-md text-center">
-      <h2 class="mb-4 text-4xl tracking-tight font-extrabold">Contact Us</h2>
+      <h2 class="mb-4 text-4xl tracking-tight font-extrabold">
+        Contact the CodersMill Team
+      </h2>
       <p class="mb-6 font-light md:text-lg">
         Have a project in mind or a question about your tech stack? Leave your
         email and we'll reach out to talk about where you want to go and how to
         get there with the tools you already have.
       </p>
-      <form action="#" class="mx-auto max-w-screen-sm">
+      <form
+        id="contact-form"
+        action="/api/contact"
+        method="post"
+        class="mx-auto max-w-screen-sm"
+        data-contact-form
+      >
+        <input type="hidden" name="source" value="contact" />
+        <div class="hidden" aria-hidden="true">
+          <label>
+            Leave this empty
+            <input
+              type="text"
+              name="website"
+              tabindex="-1"
+              autocomplete="off"
+            />
+          </label>
+        </div>
         <div class="flex items-center mb-3">
           <div class="relative mr-3 w-full">
             <label for="cta_email" class="hidden mb-2 text-sm font-medium">
@@ -28,7 +48,7 @@
               class="block p-3 pl-10 w-full text-sm rounded-lg border"
               placeholder="Your work email"
               type="email"
-              name="cta[email]"
+              name="email"
               id="cta_email"
               autocomplete="email"
               required
@@ -51,7 +71,17 @@
           </a>
           .
         </div>
+        <p
+          class="mt-2 text-sm text-left"
+          data-contact-status
+          role="status"
+          aria-live="polite"
+        ></p>
       </form>
     </div>
   </div>
 </div>
+
+<script>
+  import "../../scripts/contact-form";
+</script>
