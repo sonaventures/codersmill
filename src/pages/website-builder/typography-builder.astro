@@ -3,6 +3,7 @@ import Layout from "../../layouts/website-builder.astro";
 import {
   typographyAccents,
   typographyElements,
+  typographyEyebrows,
   typographyLabel,
   typographyProperties,
 } from "../../data/website-builder/typography-builder.js";
@@ -20,6 +21,9 @@ const sampleText: Record<string, string> = {
 // Accent buttons are previewed with the class their typography targets.
 const accentClass = (element: string) =>
   typographyAccents.find(({ key }) => key === element)?.selector.slice(1);
+// Eyebrows are previewed with the class their typography targets.
+const eyebrowClass = (element: string) =>
+  typographyEyebrows.find(({ key }) => key === element)?.selector.slice(1);
 ---
 
 <Layout
@@ -186,6 +190,10 @@ const accentClass = (element: string) =>
                       <span class={accentClass(Element)} data-sample-accent>
                         {typographyLabel(Element)} button
                       </span>
+                    ) : eyebrowClass(Element) ? (
+                      <p class={eyebrowClass(Element)} data-sample-eyebrow>
+                        {typographyLabel(Element)}: small text above a heading
+                      </p>
                     ) : Element === "menuHeader" ? (
                       <a class="menu-header" data-sample-menu-header>
                         Services

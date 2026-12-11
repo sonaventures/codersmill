@@ -1,0 +1,26 @@
+/*
+ * Eyebrows: the small text above a heading, in three styles. Each area's
+ * colors come from the Theme Builder (text, background, and border) and its
+ * font from the Typography Builder. The border is an inset ring, so a
+ * transparent one takes no room; add padding and rounded corners on the
+ * element (px-3 py-1 rounded-full) to turn an eyebrow into a pill. The
+ * variables are read here, not through the --color-* tokens, so each area
+ * class's own values apply.
+ */
+@layer components {
+  .eyebrow-1 {
+    color: var(--ink-01-eyebrow-1, var(--ink-01-highlight));
+    background-color: var(--canvas-01-eyebrow-1, transparent);
+    box-shadow: inset 0 0 0 1px var(--canvas-01-eyebrow-1-border, transparent);
+  }
+  .eyebrow-2 {
+    color: var(--ink-01-eyebrow-2, var(--ink-01-muted));
+    background-color: var(--canvas-01-eyebrow-2, transparent);
+    box-shadow: inset 0 0 0 1px var(--canvas-01-eyebrow-2-border, transparent);
+  }
+  .eyebrow-3 {
+    color: var(--ink-01-eyebrow-3, var(--ink-01));
+    background-color: var(--canvas-01-eyebrow-3, transparent);
+    box-shadow: inset 0 0 0 1px var(--canvas-01-eyebrow-3-border, transparent);
+  }
+}

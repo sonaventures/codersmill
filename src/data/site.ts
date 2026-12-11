@@ -19,6 +19,8 @@ export interface NavItem {
   description: string;
   /** Another site, opened in a new tab. */
   external?: boolean;
+  /** An Iconify icon class shown beside it in the menu, e.g. "icon-[tabler--tools]". */
+  icon?: string;
 }
 
 export interface NavSection {
@@ -40,26 +42,31 @@ export const navigation: NavSection[] = [
       {
         label: "Consultation",
         href: "/services/consultation/",
+        icon: "icon-[tabler--messages]",
         description: "Talk through your goals and plan the right next step.",
       },
       {
         label: "Design",
         href: "/services/design/",
+        icon: "icon-[tabler--palette]",
         description: "Shape how your website and systems look and work.",
       },
       {
         label: "Implementation",
         href: "/services/implementation/",
+        icon: "icon-[tabler--tools]",
         description: "Build and set up what was planned and designed.",
       },
       {
         label: "Training",
         href: "/services/training/",
+        icon: "icon-[tabler--school]",
         description: "Learn to run and update what was built.",
       },
       {
         label: "Support",
         href: "/services/support/",
+        icon: "icon-[tabler--lifebuoy]",
         description: "Help when you need it, after launch.",
       },
     ],
@@ -104,27 +111,32 @@ export const navigation: NavSection[] = [
       {
         label: "Blog",
         href: "/resources/blog/",
+        icon: "icon-[tabler--article]",
         description: "News and articles from Coders Mill.",
       },
       {
         label: "Docs",
         href: "/docs/",
+        icon: "icon-[tabler--book]",
         description: "Documentation for the Coders Mill tools.",
       },
       {
         label: "Website builder",
         href: "/website-builder/",
+        icon: "icon-[tabler--layout-dashboard]",
         description: "Build and style Astro websites from ready-made blocks.",
       },
       {
         label: "Discord",
         href: "/resources/discord/",
+        icon: "icon-[tabler--brand-discord]",
         description:
           "Join the Coders Mill community: ask questions, share what you're building, and get help.",
       },
       {
         label: "Public GitHub",
         href: "https://github.com/sonaventures",
+        icon: "icon-[tabler--brand-github]",
         description: "Coders Mill's public code on GitHub.",
         external: true,
       },

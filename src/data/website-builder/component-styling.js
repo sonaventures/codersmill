@@ -193,6 +193,24 @@ export const stylePresets = [
     classes: "text-ink-01-highlight",
   },
   {
+    key: "eyebrow-1",
+    label: "Eyebrow 1",
+    group: "text",
+    classes: "eyebrow-1",
+  },
+  {
+    key: "eyebrow-2",
+    label: "Eyebrow 2",
+    group: "text",
+    classes: "eyebrow-2",
+  },
+  {
+    key: "eyebrow-3",
+    label: "Eyebrow 3",
+    group: "text",
+    classes: "eyebrow-3",
+  },
+  {
     key: "label",
     label: "Label text",
     group: "text",
@@ -321,6 +339,8 @@ const svgTypeNames = new Set([
   "button-svg",
   "anchor-svg",
 ]);
+// The eyebrow styles (.eyebrow-1 to .eyebrow-3), colored by the theme group.
+const eyebrowNames = new Set(["eyebrow-1", "eyebrow-2", "eyebrow-3"]);
 
 const colorPrefix =
   "(?:bg|text|border(?:-[xytblrse])?|divide|ring-offset|inset-ring|ring|shadow|outline|fill|stroke|from|via|to|placeholder|decoration|accent|caret)";
@@ -347,6 +367,7 @@ export function isThemeClass(className) {
     themeRadiusPattern.test(base) ||
     markerNames.has(className) ||
     svgTypeNames.has(className) ||
+    eyebrowNames.has(className) ||
     base === "inset-ring" ||
     base === "btn-filled" ||
     base === "btn-outline"

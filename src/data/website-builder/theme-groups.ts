@@ -475,6 +475,23 @@ const version35ColorRoles = [
   "inputActiveBorder",
 ] as const;
 
+// Eyebrows: the small text above a heading, in three styles. Each has a
+// text color, and a background and border so it can be a pill or badge.
+export const eyebrowColorRoles = [
+  { key: "eyebrow1Text", label: "Eyebrow 1 text", group: "eyebrow" },
+  { key: "eyebrow1Background", label: "Eyebrow 1 background", group: "eyebrow" },
+  { key: "eyebrow1Border", label: "Eyebrow 1 border", group: "eyebrow" },
+  { key: "eyebrow2Text", label: "Eyebrow 2 text", group: "eyebrow" },
+  { key: "eyebrow2Background", label: "Eyebrow 2 background", group: "eyebrow" },
+  { key: "eyebrow2Border", label: "Eyebrow 2 border", group: "eyebrow" },
+  { key: "eyebrow3Text", label: "Eyebrow 3 text", group: "eyebrow" },
+  { key: "eyebrow3Background", label: "Eyebrow 3 background", group: "eyebrow" },
+  { key: "eyebrow3Border", label: "Eyebrow 3 border", group: "eyebrow" },
+] as const;
+
+// Added in version 36.
+const version36ColorRoles = eyebrowColorRoles.map(({ key }) => key);
+
 // Blockquotes, dividers, list bullets, and text selection.
 export const contentColorRoles = [
   { key: "blockquote", label: "Quote text", group: "content" },
@@ -902,6 +919,10 @@ const detailFallbacks = {
   blockquote: "muted",
   divider: "border",
   svgFill2: "background",
+  // Eyebrow 1 uses the highlight text, 2 the muted text, 3 the text color.
+  eyebrow1Text: "highlight",
+  eyebrow2Text: "muted",
+  eyebrow3Text: "text",
 } as const;
 const detailDefaults = {
   blockquoteBorder: "currentColor",
@@ -910,6 +931,12 @@ const detailDefaults = {
   selectionText: "HighlightText",
   svgFill1: "currentColor",
   svgFill3: "currentColor",
+  eyebrow1Background: "transparent",
+  eyebrow1Border: "transparent",
+  eyebrow2Background: "transparent",
+  eyebrow2Border: "transparent",
+  eyebrow3Background: "transparent",
+  eyebrow3Border: "transparent",
 } as const;
 const detailTokens = {
   subsection: "canvas-%-subsection",
@@ -933,6 +960,15 @@ const detailTokens = {
   listMarker: "ink-%-marker",
   selectionBackground: "canvas-%-selection",
   selectionText: "ink-%-selection",
+  eyebrow1Text: "ink-%-eyebrow-1",
+  eyebrow1Background: "canvas-%-eyebrow-1",
+  eyebrow1Border: "canvas-%-eyebrow-1-border",
+  eyebrow2Text: "ink-%-eyebrow-2",
+  eyebrow2Background: "canvas-%-eyebrow-2",
+  eyebrow2Border: "canvas-%-eyebrow-2-border",
+  eyebrow3Text: "ink-%-eyebrow-3",
+  eyebrow3Background: "canvas-%-eyebrow-3",
+  eyebrow3Border: "canvas-%-eyebrow-3-border",
 } as const;
 
 export const regionColorRoles = [
@@ -948,6 +984,7 @@ export const regionColorRoles = [
   { key: "h4", label: "H4 heading", group: "ink" },
   { key: "muted", label: "Muted text", group: "ink" },
   { key: "highlight", label: "Highlight text", group: "ink" },
+  ...eyebrowColorRoles,
   ...cardCanvasRoles,
   ...subsectionColorRoles,
   ...cardInkColorRoles,
@@ -1029,6 +1066,7 @@ export const roleGroups = [
   { key: "cta", label: "CTA / sitewide" },
   { key: "contrast", label: "Contrast band / page-wide" },
   { key: "canvas", label: "Canvas" },
+  { key: "eyebrow", label: "Eyebrows / .eyebrow-1 to .eyebrow-3" },
   { key: "cards", label: "Cards & subsections" },
   ...cardTargets.map(({ key, label }) => ({
     key: `${key}Ink` as `${typeof key}Ink`,
@@ -1607,12 +1645,13 @@ export function parseThemeGroups(json: string): ThemeGroup[] {
       data.version !== 32 &&
       data.version !== 33 &&
       data.version !== 34 &&
-      data.version !== 35) ||
+      data.version !== 35 &&
+      data.version !== 36) ||
     !Array.isArray(data.groups) ||
     data.groups.length > 100
   ) {
     throw new Error(
-      "Expected a version 1 through 35 theme group file with up to 100 groups.",
+      "Expected a version 1 through 36 theme group file with up to 100 groups.",
     );
   }
   const ids = new Set<string>();
@@ -1686,6 +1725,14 @@ export function parseThemeGroups(json: string): ThemeGroup[] {
               : old.startsWith("#")
                 ? old.toLowerCase()
                 : old;
+            continue;
+          }
+          // Version 36 added the three eyebrow styles.
+          if (
+            data.version < 36 &&
+            version36ColorRoles.some((key) => key === role)
+          ) {
+            regionColors[role] = "theme";
             continue;
           }
           // Version 35 added each field's hover and active colors.
@@ -1896,7 +1943,7 @@ export function parseThemeGroups(json: string): ThemeGroup[] {
 }
 
 export function serializeThemeGroups(groups: ThemeGroup[]): string {
-  return JSON.stringify({ version: 35, groups }, null, 2);
+  return JSON.stringify({ version: 36, groups }, null, 2);
 }
 
 /**

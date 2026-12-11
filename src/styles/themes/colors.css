@@ -738,6 +738,27 @@
     var(--accent-01-input-focus, var(--accent-01-focus))
   );
   --color-ink-01-blockquote: var(--ink-01-blockquote, var(--ink-01-muted));
+  /* Eyebrows (.eyebrow-1 to .eyebrow-3): the small text above a heading.
+     Until chosen, 1 is the highlight text, 2 the muted text, and 3 the
+     text color, with no background or border. */
+  --color-ink-01-eyebrow-1: var(--ink-01-eyebrow-1, var(--ink-01-highlight));
+  --color-canvas-01-eyebrow-1: var(--canvas-01-eyebrow-1, transparent);
+  --color-canvas-01-eyebrow-1-border: var(
+    --canvas-01-eyebrow-1-border,
+    transparent
+  );
+  --color-ink-01-eyebrow-2: var(--ink-01-eyebrow-2, var(--ink-01-muted));
+  --color-canvas-01-eyebrow-2: var(--canvas-01-eyebrow-2, transparent);
+  --color-canvas-01-eyebrow-2-border: var(
+    --canvas-01-eyebrow-2-border,
+    transparent
+  );
+  --color-ink-01-eyebrow-3: var(--ink-01-eyebrow-3, var(--ink-01));
+  --color-canvas-01-eyebrow-3: var(--canvas-01-eyebrow-3, transparent);
+  --color-canvas-01-eyebrow-3-border: var(
+    --canvas-01-eyebrow-3-border,
+    transparent
+  );
   --color-canvas-01-divider: var(--canvas-01-divider, var(--canvas-01-border));
 
   --color-ink-01-h1: var(--ink-01-h1);

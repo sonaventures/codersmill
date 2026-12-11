@@ -8,6 +8,16 @@ export const typographyAccents = [
   { key: "accent2", label: "Accent 2", selector: ".bg-accent-01-02" },
   { key: "accent3", label: "Accent 3", selector: ".bg-accent-01-03" },
 ];
+/**
+ * The eyebrows: the small text above a heading, marked with the eyebrow-1
+ * to eyebrow-3 classes. Their rules outrank the tag rules (p, span, ...) in
+ * the same area.
+ */
+export const typographyEyebrows = [
+  { key: "eyebrow1", label: "Eyebrow 1", selector: ".eyebrow-1" },
+  { key: "eyebrow2", label: "Eyebrow 2", selector: ".eyebrow-2" },
+  { key: "eyebrow3", label: "Eyebrow 3", selector: ".eyebrow-3" },
+];
 /** Form fields: their labels, and the text typed into inputs, textareas, and selects. */
 export const typographyFields = [
   { key: "label", label: "Input label", selector: "label" },
@@ -29,6 +39,7 @@ export const typographyMenuHeader = {
 };
 const namedElements = [
   typographyMenuHeader,
+  ...typographyEyebrows,
   ...typographyAccents,
   ...typographyFields,
 ];
@@ -49,13 +60,14 @@ export const typographyElements = [
   // Links, e.g. the menu and logo in a header or the links in a footer.
   "a",
   typographyMenuHeader.key,
+  ...typographyEyebrows.map(({ key }) => key),
   ...typographyFields.map(({ key }) => key),
   ...typographyAccents.map(({ key }) => key),
 ];
 
 /**
  * The CSS selector for a typography element: its tag, a form field's
- * selector, or the menu header's or an accent's class.
+ * selector, or the menu header's, an eyebrow's, or an accent's class.
  */
 export function typographySelector(element) {
   return namedElements.find(({ key }) => key === element)?.selector ?? element;

@@ -17,7 +17,7 @@ const defaultFrom = "CodersMill Website <website@codersmill.com>";
 
 // Which form sent it, for the subject line.
 const sources: Record<string, string> = {
-  hero: "Front page: Try for free",
+  hero: "Front page: Get started",
   contact: "Front page: Contact Us",
 };
 

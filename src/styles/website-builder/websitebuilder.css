@@ -340,6 +340,29 @@
   color: var(--sample-highlight);
   @apply font-semibold;
 }
+/* The eyebrows (.eyebrow-1 to .eyebrow-3), as pills so their background
+   and border show once chosen. */
+.selector-shell .sample-eyebrows {
+  @apply mb-4 flex flex-wrap gap-2;
+}
+.selector-shell .sample-eyebrow {
+  @apply rounded-full px-3 py-1 text-xs font-semibold tracking-wider uppercase;
+}
+.selector-shell .sample-page .sample-eyebrow-1 {
+  color: var(--sample-eyebrow1Text);
+  background: var(--sample-eyebrow1Background);
+  box-shadow: inset 0 0 0 1px var(--sample-eyebrow1Border);
+}
+.selector-shell .sample-page .sample-eyebrow-2 {
+  color: var(--sample-eyebrow2Text);
+  background: var(--sample-eyebrow2Background);
+  box-shadow: inset 0 0 0 1px var(--sample-eyebrow2Border);
+}
+.selector-shell .sample-page .sample-eyebrow-3 {
+  color: var(--sample-eyebrow3Text);
+  background: var(--sample-eyebrow3Background);
+  box-shadow: inset 0 0 0 1px var(--sample-eyebrow3Border);
+}
 .selector-shell .sample-contrast {
   background: var(--canvas-contrast);
   color: var(--ink-contrast);
