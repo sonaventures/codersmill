@@ -169,10 +169,11 @@ export const navigation: NavSection[] = [
   },
 ];
 
-// The call to action beside the menu.
-export const builderLink = {
-  label: "Open the builder",
-  href: "/website-builder/",
+// The button beside the menu: sign-in to EmDash's admin (the blog's CMS),
+// through Cloudflare Access.
+export const loginLink = {
+  label: "Login",
+  href: "/_emdash/admin",
 } as const;
 
 /** The section and item for a path, e.g. "/services/design/". */

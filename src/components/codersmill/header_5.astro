@@ -2,7 +2,7 @@
 import Logo from "./logo.astro";
 import ThemeSwitch from "./theme-switch.astro";
 import SiteNav from "./sitenav.astro";
-import { builderLink } from "../../data/site";
+import { loginLink } from "../../data/site";
 ---
 
 {/* The header is full width, so the menus (SiteNav) drop down the full width
@@ -28,10 +28,10 @@ import { builderLink } from "../../data/site";
         <div class="flex items-center gap-3 md:hidden">
           <ThemeSwitch />
           <a
-            href={builderLink.href}
+            href={loginLink.href}
             class="rounded-accent! bg-accent-01-02 text-accent-01-02-text inset-ring inset-ring-accent-01-02-border shadow-accent-01-02-shadow/20 hover:bg-accent-01-02-hover hover:text-accent-01-02-hover-text hover:inset-ring-accent-01-02-hover-border focus-visible:bg-accent-01-02-hover focus-visible:text-accent-01-02-hover-text focus-visible:inset-ring-accent-01-02-hover-border active:inset-ring-accent-01-02-active-border focus-visible:outline-accent-01-focus inline-flex items-center justify-center px-4 py-2 font-medium"
           >
-            {builderLink.label}
+            {loginLink.label}
           </a>
           <button
             type="button"
@@ -57,10 +57,10 @@ import { builderLink } from "../../data/site";
       <div class="relative z-30 flex w-1/2 items-center justify-end gap-3 max-md:hidden">
         <ThemeSwitch />
         <a
-          href={builderLink.href}
+          href={loginLink.href}
           class="rounded-accent! bg-accent-01-02 text-accent-01-02-text inset-ring inset-ring-accent-01-02-border shadow-accent-01-02-shadow/20 hover:bg-accent-01-02-hover hover:text-accent-01-02-hover-text hover:inset-ring-accent-01-02-hover-border focus-visible:bg-accent-01-02-hover focus-visible:text-accent-01-02-hover-text focus-visible:inset-ring-accent-01-02-hover-border active:inset-ring-accent-01-02-active-border focus-visible:outline-accent-01-focus inline-flex items-center justify-center px-4 py-2 font-medium"
         >
-          {builderLink.label}
+          {loginLink.label}
         </a>
       </div>
     </div>
