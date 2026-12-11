@@ -5453,14 +5453,14 @@
             "accent3Shadow": "theme",
             "accent3ActiveBorder": "theme",
             "accentFocus": "theme",
-            "text": "var(--color-prusssianblue-700)",
+            "text": "var(--color-coolsteel-600)",
             "h1": "var(--color-smartblue-700)",
-            "h2": "var(--color-coolsteel-700)",
+            "h2": "var(--color-coolsteel-600)",
             "h3": "var(--color-smartblue-700)",
             "h4": "var(--color-coolsteel-700)",
             "muted": "var(--color-prusssianblue-700)",
             "highlight": "var(--color-energeticorange-500)",
-            "eyebrow1Text": "var(--color-coolsteel-800)",
+            "eyebrow1Text": "var(--color-smartblue-600)",
             "eyebrow1Background": "theme",
             "eyebrow1Border": "theme",
             "eyebrow2Text": "theme",
@@ -9844,7 +9844,8 @@
             "font-family": "var(--font-jetbrains-mono)",
             "font-size": "3rem",
             "font-weight": "700",
-            "letter-spacing": "-0.025em"
+            "letter-spacing": "-0.025em",
+            "word-spacing": "var(--word-spacing-tightest)"
           },
           "h2": {
             "font-family": "var(--font-roboto-condensed)",
@@ -9880,7 +9881,8 @@
           "eyebrow1": {
             "font-family": "var(--font-source-code-pro)",
             "text-transform": "uppercase",
-            "font-weight": "600"
+            "font-weight": "600",
+            "word-spacing": "var(--word-spacing-tightest)"
           }
         },
         "hero/card1": {

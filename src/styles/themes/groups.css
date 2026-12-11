@@ -2384,12 +2384,12 @@
   --accent-01-03-shadow: var(--accent-hero-03-shadow);
   --accent-01-03-active-border: var(--accent-hero-03-active-border);
   --accent-01-focus: var(--accent-hero-focus);
-  --ink-hero: var(--color-prusssianblue-700);
-  --ink-01: var(--color-prusssianblue-700);
+  --ink-hero: var(--color-coolsteel-600);
+  --ink-01: var(--color-coolsteel-600);
   --ink-hero-h1: var(--color-smartblue-700);
   --ink-01-h1: var(--color-smartblue-700);
-  --ink-hero-h2: var(--color-coolsteel-700);
-  --ink-01-h2: var(--color-coolsteel-700);
+  --ink-hero-h2: var(--color-coolsteel-600);
+  --ink-01-h2: var(--color-coolsteel-600);
   --ink-hero-h3: var(--color-smartblue-700);
   --ink-01-h3: var(--color-smartblue-700);
   --ink-hero-h4: var(--color-coolsteel-700);
@@ -2398,8 +2398,8 @@
   --ink-01-muted: var(--color-prusssianblue-700);
   --ink-hero-highlight: var(--color-energeticorange-500);
   --ink-01-highlight: var(--color-energeticorange-500);
-  --ink-hero-eyebrow-1: var(--color-coolsteel-800);
-  --ink-01-eyebrow-1: var(--color-coolsteel-800);
+  --ink-hero-eyebrow-1: var(--color-smartblue-600);
+  --ink-01-eyebrow-1: var(--color-smartblue-600);
   --canvas-01-eyebrow-1: var(--canvas-hero-eyebrow-1);
   --canvas-01-eyebrow-1-border: var(--canvas-hero-eyebrow-1-border);
   --ink-01-eyebrow-2: var(--ink-hero-eyebrow-2);
@@ -4585,6 +4585,7 @@
   font-size: 3rem;
   font-weight: 700;
   letter-spacing: -0.025em;
+  word-spacing: var(--word-spacing-tightest);
 }
 .sg-codersmill-hero h2 {
   font-family: var(--font-roboto-condensed);
@@ -4621,6 +4622,7 @@
   font-family: var(--font-source-code-pro);
   text-transform: uppercase;
   font-weight: 600;
+  word-spacing: var(--word-spacing-tightest);
 }
 .sg-codersmill-hero :where(.bg-canvas-01-card-01) h2 {
   font-family: var(--font-roboto-condensed);
