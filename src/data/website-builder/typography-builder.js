@@ -118,13 +118,13 @@ export const typographyFonts = {
  * The builders write the theme variable, so the steps can be retuned there.
  */
 export const wordSpacingScale = {
-  tightest: "-0.15em",
+  tightest: "-0.2em",
   tighter: "-0.1em",
   tight: "-0.05em",
   normal: "normal",
-  wide: "0.05em",
-  wider: "0.1em",
-  widest: "0.2em",
+  wide: "0.1em",
+  wider: "0.2em",
+  widest: "0.4em",
 };
 
 export const typographyProperties = [
