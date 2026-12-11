@@ -30,7 +30,7 @@ type Vars = {
 };
 
 export async function POST({ request, redirect }: APIContext) {
-  // The page's script (src/scripts/contact-form.ts) asks for JSON back; a
+  // The page's script (src/scripts/resend.ts) asks for JSON back; a
   // browser without JavaScript is sent back to the form instead.
   const wantsJson = request.headers.get("accept")?.includes("application/json");
   let formId = "contact-form";
