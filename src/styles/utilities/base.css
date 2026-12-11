@@ -411,6 +411,36 @@
     @apply mt-6;
   }
 
+  /* Legal pages (the privacy policy): long-form text. */
+  .legal-copy {
+    @apply max-w-180;
+  }
+
+  .legal-copy h2 {
+    @apply mt-12 font-display text-[clamp(1.7rem,3vw,2.2rem)] leading-[1.15] font-medium tracking-[-0.01em] text-ink-page-first-header;
+  }
+
+  .legal-copy h3 {
+    @apply mt-7 text-[1.15rem] font-semibold;
+  }
+
+  .legal-copy p,
+  .legal-copy ul {
+    @apply mt-4 text-[1.05rem] leading-[1.7];
+  }
+
+  .legal-copy ul {
+    @apply list-disc ps-6;
+  }
+
+  .legal-copy li + li {
+    @apply mt-2;
+  }
+
+  .legal-updated {
+    @apply text-sm! text-ink-page-muted;
+  }
+
   /* Footer */
   .site-footer {
     @apply bg-canvas-footer pt-14 pb-5 text-ink-footer;

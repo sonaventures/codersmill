@@ -1,0 +1,130 @@
+---
+import FpHero from "../components/codersmill/fp_hero.astro";
+import Layout from "../layouts/layout.astro";
+import { builderName, host, siteName } from "../data/site";
+
+// The privacy policy, at /privacy/. Keep it in step with what the site does:
+// the email forms (src/pages/api/resend.ts), hosting on Cloudflare, and what
+// is kept in the browser. Change `updated` with any change to the policy.
+const updated = "December 11, 2026";
+const contactEmail = "contactus@codersmill.com";
+---
+
+<Layout
+  title="Privacy Policy"
+  description={`How ${host.name} handles your information on ${siteName}.`}
+>
+  <FpHero
+    eyebrow="Legal"
+    title="Privacy Policy"
+    description={`What ${host.name} collects when you use codersmill.com, why, and what you can ask us to do with it.`}
+  />
+
+  <section class="container content-section">
+    <div class="legal-copy">
+      <p class="legal-updated">Last updated: {updated}</p>
+
+      <p>
+        {host.name} ("we", "us") runs {siteName} at{" "}
+        <a class="text-link" href={host.url}>
+          codersmill.com
+        </a>
+        . We collect as little as we can: no advertising, no tracking across
+        other sites, and no selling of your information. This policy explains
+        the little we do collect.
+      </p>
+
+      <h2>What we collect</h2>
+      <h3>Your email address, when you send it to us</h3>
+      <p>
+        If you enter your email address in one of our forms, such as Contact Us,
+        we receive it by email so we can reply to you. We use it only to respond
+        and to follow up on what you asked about. We keep it in our inbox for as
+        long as we're in touch with you, and you can ask us to delete it at any
+        time.
+      </p>
+
+      <h3>Technical information</h3>
+      <p>
+        Like every website, ours receives some information from your browser
+        when you visit: your IP address, the type of browser and device, the
+        pages you request, and when. Our hosting provider uses it to deliver the
+        site, keep it secure, and protect it from abuse. We don't use it to
+        identify you or build a profile of you.
+      </p>
+
+      <h3>Settings kept in your browser</h3>
+      <p>
+        We remember whether you chose the light or dark look in your browser's
+        storage, so the site looks the way you left it. The {builderName} tools
+        also keep their settings (such as saved theme groups) in your browser,
+        and they read and write files in the project folder you choose on your
+        own computer. None of this is sent to us.
+      </p>
+
+      <h2>Cookies</h2>
+      <p>
+        We don't use advertising or analytics cookies. Our hosting provider,
+        Cloudflare, may set a strictly necessary cookie to tell people from bots
+        and keep the site secure. It doesn't track you across other sites.
+      </p>
+
+      <h2>Who else handles your information</h2>
+      <p>
+        We use a few trusted services to run the site. They handle your
+        information only to provide their service to us:
+      </p>
+      <ul>
+        <li>
+          <strong>Cloudflare</strong> hosts the site and delivers every page.
+        </li>
+        <li>
+          <strong>Resend</strong> delivers the messages you send through our
+          forms to our inbox.
+        </li>
+        <li>
+          <strong>Amazon Web Services</strong> serves some images on the site,
+          which means it receives the same technical information as above when
+          your browser loads them.
+        </li>
+      </ul>
+      <p>
+        Links to other sites, such as our GitHub, take you to sites with their
+        own privacy policies.
+      </p>
+
+      <h2>Your choices and rights</h2>
+      <p>
+        You can ask us what information we have about you, ask us to correct it,
+        or ask us to delete it. Email us at{" "}
+        <a class="text-link" href={`mailto:${contactEmail}`}>
+          {contactEmail}
+        </a>{" "}
+        and we'll answer within 30 days. You can clear the settings kept in your
+        browser at any time through your browser's settings.
+      </p>
+
+      <h2>Children</h2>
+      <p>
+        {siteName} isn't meant for children under 13, and we don't knowingly
+        collect information from them. If you think a child has sent us their
+        email address, let us know and we'll delete it.
+      </p>
+
+      <h2>Changes to this policy</h2>
+      <p>
+        If we change how we handle your information, we'll update this page and
+        the date at the top.
+      </p>
+
+      <h2>Contact us</h2>
+      <p>
+        Questions about this policy or your information? Email{" "}
+        <a class="text-link" href={`mailto:${contactEmail}`}>
+          {contactEmail}
+        </a>
+        .
+      </p>
+    </div>
+  </section>
+</Layout>
