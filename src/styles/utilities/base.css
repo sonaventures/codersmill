@@ -126,28 +126,33 @@
   }
 
   /* The Coders Mill logo: the blue lightens in dark mode to stay
-     readable. */
+     readable. The "cm" mark also has an outline (codersmill-logo-stroke)
+     in the same blue, which makes it bolder. */
   .codersmill-logo {
     @apply block h-14 w-auto tablet:h-12;
+    --codersmill-logo-blue: var(--color-smartblue-700);
+  }
+
+  :root[data-theme="dark"] .codersmill-logo {
+    --codersmill-logo-blue: var(--color-smartblue-300);
+  }
+
+  /* With the fills option, the blue is the area's SVG fill 01 (in dark
+     mode too: as specific as the rule above, and later). */
+  :root .codersmill-logo.codersmill-logo-fills {
+    --codersmill-logo-blue: var(--ink-01-svg-01, currentColor);
   }
 
   .codersmill-logo-blue {
-    fill: var(--color-smartblue-700);
+    fill: var(--codersmill-logo-blue);
   }
 
-  /* "coders" takes the text color of the area around it (the header's,
-     the footer's, ...). */
-  .codersmill-logo-ink {
-    fill: var(--ink-01, currentColor);
+  .codersmill-logo-stroke {
+    stroke: var(--codersmill-logo-blue);
   }
 
-  :root[data-theme="dark"] .codersmill-logo-blue {
-    fill: var(--color-smartblue-300);
-  }
-
-  /* With the fills option, the blue is the area's SVG fill 01. */
-  .codersmill-logo.codersmill-logo-fills .codersmill-logo-blue {
-    fill: var(--ink-01-svg-01, currentColor);
+  .codersmill-logo-orange {
+    fill: var(--color-energeticorange-500);
   }
 
   .footer-links {
