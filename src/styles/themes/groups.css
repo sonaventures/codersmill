@@ -2341,18 +2341,18 @@
   --canvas-01-border: transparent;
   --canvas-hero-shadow: transparent;
   --canvas-01-shadow: transparent;
-  --accent-hero-01: var(--color-radioactive-200);
-  --accent-01-01: var(--color-radioactive-200);
-  --accent-hero-01-hover: var(--color-radioactive-300);
-  --accent-01-01-hover: var(--color-radioactive-300);
-  --accent-hero-01-border: var(--color-radioactive-500);
-  --accent-01-01-border: var(--color-radioactive-500);
-  --accent-hero-01-hover-border: var(--color-radioactive-500);
-  --accent-01-01-hover-border: var(--color-radioactive-500);
-  --accent-hero-01-text: var(--color-radioactive-900);
-  --accent-01-01-text: var(--color-radioactive-900);
-  --accent-hero-01-hover-text: var(--color-radioactive-950);
-  --accent-01-01-hover-text: var(--color-radioactive-950);
+  --accent-hero-01: var(--color-energeticorange-500);
+  --accent-01-01: var(--color-energeticorange-500);
+  --accent-hero-01-hover: var(--color-energeticorange-600);
+  --accent-01-01-hover: var(--color-energeticorange-600);
+  --accent-hero-01-border: transparent;
+  --accent-01-01-border: transparent;
+  --accent-hero-01-hover-border: transparent;
+  --accent-01-01-hover-border: transparent;
+  --accent-hero-01-text: var(--color-energeticorange-50);
+  --accent-01-01-text: var(--color-energeticorange-50);
+  --accent-hero-01-hover-text: var(--color-white);
+  --accent-01-01-hover-text: var(--color-white);
   --accent-01-01-shadow: var(--accent-hero-01-shadow);
   --accent-01-01-active-border: var(--accent-hero-01-active-border);
   --accent-hero-02: var(--color-energeticorange-300);
@@ -2455,12 +2455,12 @@
   --accent-card-01-01-text: var(--color-radioactive-900);
   --accent-hero-card-01-01-hover-text: var(--color-radioactive-950);
   --accent-card-01-01-hover-text: var(--color-radioactive-950);
-  --ink-hero-strong: var(--color-smartblue-950);
-  --ink-01-strong: var(--color-smartblue-950);
-  --ink-hero-em: var(--color-smartblue-950);
-  --ink-01-em: var(--color-smartblue-950);
-  --ink-hero-code: var(--color-smartblue-950);
-  --ink-01-code: var(--color-smartblue-950);
+  --ink-hero-strong: var(--color-smartblue-800);
+  --ink-01-strong: var(--color-smartblue-800);
+  --ink-hero-em: var(--color-smartblue-800);
+  --ink-01-em: var(--color-smartblue-800);
+  --ink-hero-code: var(--color-smartblue-800);
+  --ink-01-code: var(--color-smartblue-800);
   --canvas-01-code: var(--canvas-hero-code);
   --ink-hero-pre: var(--color-radioactive-200);
   --ink-01-pre: var(--color-radioactive-200);
@@ -2475,7 +2475,8 @@
   --canvas-01-input-border: var(--color-coolsteel-400);
   --ink-hero-placeholder: var(--color-mutedteal-500);
   --ink-01-placeholder: var(--color-mutedteal-500);
-  --accent-01-input-focus: var(--accent-hero-input-focus);
+  --accent-hero-input-focus: var(--color-energeticorange-500);
+  --accent-01-input-focus: var(--color-energeticorange-500);
   --ink-01-input-hover: var(--ink-hero-input-hover);
   --canvas-01-input-hover: var(--canvas-hero-input-hover);
   --canvas-01-input-hover-border: var(--canvas-hero-input-hover-border);
@@ -2651,14 +2652,14 @@
 
 }
 :root:not([data-theme="dark"]) .sg-codersmill-section-2 {
-  --canvas-02: var(--color-blaze-50);
-  --canvas-01: var(--color-blaze-50);
+  --canvas-02: var(--color-platinum-50);
+  --canvas-01: var(--color-platinum-50);
   --canvas-01-border: var(--canvas-02-border);
   --canvas-01-shadow: var(--canvas-02-shadow);
-  --accent-02-01: var(--color-energeticorange-100);
-  --accent-01-01: var(--color-energeticorange-100);
-  --accent-02-01-hover: var(--color-energeticorange-300);
-  --accent-01-01-hover: var(--color-energeticorange-300);
+  --accent-02-01: var(--color-energeticorange-50);
+  --accent-01-01: var(--color-energeticorange-50);
+  --accent-02-01-hover: var(--color-energeticorange-100);
+  --accent-01-01-hover: var(--color-energeticorange-100);
   --accent-02-01-border: var(--color-energeticorange-500);
   --accent-01-01-border: var(--color-energeticorange-500);
   --accent-01-01-hover-border: var(--accent-02-01-hover-border);
@@ -2684,8 +2685,8 @@
   --accent-01-03-shadow: var(--accent-02-03-shadow);
   --accent-01-03-active-border: var(--accent-02-03-active-border);
   --accent-01-focus: var(--accent-02-focus);
-  --ink-02: var(--color-platinum-900);
-  --ink-01: var(--color-platinum-900);
+  --ink-02: var(--color-platinum-950);
+  --ink-01: var(--color-platinum-950);
   --ink-02-h1: var(--color-energeticorange-800);
   --ink-01-h1: var(--color-energeticorange-800);
   --ink-02-h2: var(--color-energeticorange-700);
@@ -2755,13 +2756,13 @@
   --ink-01-svg-01: var(--ink-02-svg-01, currentColor);
   --ink-01-svg-02: var(--ink-02-svg-02, var(--canvas-01));
   --ink-01-svg-03: var(--ink-02-svg-03, currentColor);
-  --ink-02-svg-fill: var(--color-smartblue-700);
-  --ink-01-svg-fill: var(--color-smartblue-700);
+  --ink-02-svg-fill: var(--color-energeticorange-600);
+  --ink-01-svg-fill: var(--color-energeticorange-600);
   --ink-02-svg-stroke: transparent;
   --ink-01-svg-stroke: transparent;
   --ink-01-svg-fill-hover: var(--ink-02-svg-fill-hover);
-  --ink-02-svg-fill-active: var(--color-smartblue-600);
-  --ink-01-svg-fill-active: var(--color-smartblue-600);
+  --ink-02-svg-fill-active: var(--color-energeticorange-500);
+  --ink-01-svg-fill-active: var(--color-energeticorange-500);
   --ink-02-svg-stroke-hover: transparent;
   --ink-01-svg-stroke-hover: transparent;
   --ink-02-svg-stroke-active: transparent;
@@ -2912,13 +2913,19 @@
   --canvas-01: var(--color-radioactive-50);
   --canvas-01-border: var(--canvas-03-border);
   --canvas-01-shadow: var(--canvas-03-shadow);
-  --accent-01-01: var(--accent-03-01);
-  --accent-01-01-hover: var(--accent-03-01-hover);
-  --accent-01-01-border: var(--accent-03-01-border);
+  --accent-03-01: transparent;
+  --accent-01-01: transparent;
+  --accent-03-01-hover: transparent;
+  --accent-01-01-hover: transparent;
+  --accent-03-01-border: transparent;
+  --accent-01-01-border: transparent;
   --accent-01-01-hover-border: var(--accent-03-01-hover-border);
-  --accent-01-01-text: var(--accent-03-01-text);
-  --accent-01-01-hover-text: var(--accent-03-01-hover-text);
-  --accent-01-01-shadow: var(--accent-03-01-shadow);
+  --accent-03-01-text: var(--color-smartblue-700);
+  --accent-01-01-text: var(--color-smartblue-700);
+  --accent-03-01-hover-text: var(--color-smartblue-800);
+  --accent-01-01-hover-text: var(--color-smartblue-800);
+  --accent-03-01-shadow: transparent;
+  --accent-01-01-shadow: transparent;
   --accent-01-01-active-border: var(--accent-03-01-active-border);
   --accent-01-02: var(--accent-03-02);
   --accent-01-02-hover: var(--accent-03-02-hover);
@@ -2937,10 +2944,13 @@
   --accent-01-03-shadow: var(--accent-03-03-shadow);
   --accent-01-03-active-border: var(--accent-03-03-active-border);
   --accent-01-focus: var(--accent-03-focus);
-  --ink-01: var(--ink-03);
+  --ink-03: var(--color-limecream-700);
+  --ink-01: var(--color-limecream-700);
   --ink-01-h1: var(--ink-03-h1);
-  --ink-01-h2: var(--ink-03-h2);
-  --ink-01-h3: var(--ink-03-h3);
+  --ink-03-h2: var(--color-limecream-800);
+  --ink-01-h2: var(--color-limecream-800);
+  --ink-03-h3: var(--color-limecream-800);
+  --ink-01-h3: var(--color-limecream-800);
   --ink-01-h4: var(--ink-03-h4);
   --ink-01-muted: var(--ink-03-muted);
   --ink-01-highlight: var(--ink-03-highlight);
@@ -2990,8 +3000,10 @@
   --ink-01-svg-01: var(--ink-03-svg-01, currentColor);
   --ink-01-svg-02: var(--ink-03-svg-02, var(--canvas-01));
   --ink-01-svg-03: var(--ink-03-svg-03, currentColor);
-  --ink-01-svg-fill: var(--ink-03-svg-fill);
-  --ink-01-svg-stroke: var(--ink-03-svg-stroke);
+  --ink-03-svg-fill: var(--color-smartblue-600);
+  --ink-01-svg-fill: var(--color-smartblue-600);
+  --ink-03-svg-stroke: transparent;
+  --ink-01-svg-stroke: transparent;
   --ink-01-svg-fill-hover: var(--ink-03-svg-fill-hover);
   --ink-01-svg-fill-active: var(--ink-03-svg-fill-active);
   --ink-01-svg-stroke-hover: var(--ink-03-svg-stroke-hover);
@@ -3135,16 +3147,23 @@
   --ink-01-anchor-svg-stroke-active: var(--ink-03-anchor-svg-stroke-active);
 }
 :root:not([data-theme="dark"]) .sg-codersmill-section-4 {
-  --canvas-01: var(--canvas-04);
+  --canvas-04: var(--color-coolsteel-100);
+  --canvas-01: var(--color-coolsteel-100);
   --canvas-01-border: var(--canvas-04-border);
   --canvas-01-shadow: var(--canvas-04-shadow);
-  --accent-01-01: var(--accent-04-01);
-  --accent-01-01-hover: var(--accent-04-01-hover);
-  --accent-01-01-border: var(--accent-04-01-border);
+  --accent-04-01: var(--color-energeticorange-500);
+  --accent-01-01: var(--color-energeticorange-500);
+  --accent-04-01-hover: var(--color-energeticorange-600);
+  --accent-01-01-hover: var(--color-energeticorange-600);
+  --accent-04-01-border: transparent;
+  --accent-01-01-border: transparent;
   --accent-01-01-hover-border: var(--accent-04-01-hover-border);
-  --accent-01-01-text: var(--accent-04-01-text);
-  --accent-01-01-hover-text: var(--accent-04-01-hover-text);
-  --accent-01-01-shadow: var(--accent-04-01-shadow);
+  --accent-04-01-text: var(--color-energeticorange-50);
+  --accent-01-01-text: var(--color-energeticorange-50);
+  --accent-04-01-hover-text: var(--color-white);
+  --accent-01-01-hover-text: var(--color-white);
+  --accent-04-01-shadow: transparent;
+  --accent-01-01-shadow: transparent;
   --accent-01-01-active-border: var(--accent-04-01-active-border);
   --accent-01-02: var(--accent-04-02);
   --accent-01-02-hover: var(--accent-04-02-hover);
@@ -3163,9 +3182,11 @@
   --accent-01-03-shadow: var(--accent-04-03-shadow);
   --accent-01-03-active-border: var(--accent-04-03-active-border);
   --accent-01-focus: var(--accent-04-focus);
-  --ink-01: var(--ink-04);
+  --ink-04: var(--color-coolsteel-600);
+  --ink-01: var(--color-coolsteel-600);
   --ink-01-h1: var(--ink-04-h1);
-  --ink-01-h2: var(--ink-04-h2);
+  --ink-04-h2: var(--color-smartblue-700);
+  --ink-01-h2: var(--color-smartblue-700);
   --ink-01-h3: var(--ink-04-h3);
   --ink-01-h4: var(--ink-04-h4);
   --ink-01-muted: var(--ink-04-muted);
@@ -3199,10 +3220,13 @@
   --canvas-01-pre: var(--canvas-04-pre);
   --ink-01-label: var(--ink-04-label);
   --ink-01-input: var(--ink-04-input);
-  --canvas-01-input: var(--canvas-04-input);
-  --canvas-01-input-border: var(--canvas-04-input-border);
+  --canvas-04-input: var(--color-mutedteal-50);
+  --canvas-01-input: var(--color-mutedteal-50);
+  --canvas-04-input-border: var(--color-coolsteel-400);
+  --canvas-01-input-border: var(--color-coolsteel-400);
   --ink-01-placeholder: var(--ink-04-placeholder);
-  --accent-01-input-focus: var(--accent-04-input-focus);
+  --accent-04-input-focus: var(--color-energeticorange-500);
+  --accent-01-input-focus: var(--color-energeticorange-500);
   --ink-01-input-hover: var(--ink-04-input-hover);
   --canvas-01-input-hover: var(--canvas-04-input-hover);
   --canvas-01-input-hover-border: var(--canvas-04-input-hover-border);
@@ -4333,6 +4357,23 @@
   }
 }
 @layer base {
+  :root:not([data-theme="dark"]) :where(.sg-codersmill-section-3) .svg {
+    fill: var(--ink-03-svg-fill);
+  }
+  :root:not([data-theme="dark"]) :where(.sg-codersmill-section-3) .svg :is(path, circle, ellipse, rect, polygon, polyline, line, text):not([fill="none"], mask *, clipPath *) {
+    fill: var(--ink-03-svg-fill);
+  }
+  :root:not([data-theme="dark"]) :where(.sg-codersmill-section-3) [class*="icon-["].svg {
+    color: var(--ink-03-svg-fill);
+  }
+  :root:not([data-theme="dark"]) :where(.sg-codersmill-section-3) .svg {
+    stroke: var(--ink-03-svg-stroke);
+  }
+  :root:not([data-theme="dark"]) :where(.sg-codersmill-section-3) .svg :is(path, circle, ellipse, rect, polygon, polyline, line, text):not([stroke="none"], mask *, clipPath *) {
+    stroke: var(--ink-03-svg-stroke);
+  }
+}
+@layer base {
   :where(.sg-codersmill-section-4) {
     background-color: var(--canvas-01);
     border-color: var(--canvas-01-border);
@@ -4609,6 +4650,8 @@
 .sg-codersmill-hero p {
   font-family: var(--font-inter);
   letter-spacing: 0.025em;
+  word-spacing: var(--word-spacing-wide);
+  line-height: 1.5rem;
 }
 .sg-codersmill-hero pre {
   font-family: var(--font-roboto-mono);
@@ -4704,5 +4747,12 @@
   font-size: 1.875rem;
   letter-spacing: -0.025em;
   font-weight: 700;
+}
+.sg-codersmill-section-3 h2 {
+  font-size: 2.25rem;
+}
+.sg-codersmill-section-3 h3 {
+  font-family: var(--font-roboto-condensed);
+  font-size: 1.875rem;
 }
 /* end theme-group: codersmill */
