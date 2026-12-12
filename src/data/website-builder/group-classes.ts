@@ -447,7 +447,7 @@ export function generateGroupCss(group: ThemeGroup): string {
         );
     }
   }
-  // Typography from the Typography Builder: the same in both themes. Page
+  // Typography from the Theme Builder: the same in both themes. Page
   // rules come first so section and hero rules win where they overlap.
   // Each area's card and subsection rules follow its own, so they win over
   // the area's inside a card (found by its background class).

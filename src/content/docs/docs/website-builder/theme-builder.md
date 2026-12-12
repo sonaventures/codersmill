@@ -1,6 +1,6 @@
 ---
 title: "Theme Builder"
-description: "Build theme groups: colors, accents, cards, corner radii, widths, and SVG types for each area."
+description: "Build theme groups: colors, typography, accents, cards, corner radii, widths, and SVG types for each area."
 sidebar:
   order: 5
 ---
@@ -57,8 +57,14 @@ A group also holds:
 
 Some styles are **sitewide** instead, saved to `sitewide.css` with **Save to
 sitewide.css** and applied whatever group a page uses: the Global area's CTA
-01–03 colors, the header and footer (`sw-header`,
-`sw-footer`), and the site's content width.
+01–03 colors and its text and heading colors, the site defaults typography,
+the header and footer (`sw-header`, `sw-footer`), and the site's content
+width.
+
+The Global area's **text and heading colors** (paragraph text and H1–H4) are
+the theme default for the page and sections 01–06; the hero keeps its own. A
+theme group area left on **Theme default** uses them, and one that sets its
+own color keeps it.
 
 The header and footer also have form field colors (label, input text,
 background, border, placeholder, and focus) and the SVG types, like a theme
@@ -71,3 +77,25 @@ Groups are kept in the browser and in the project's `theme-groups.json`, and
 can be exported and imported as JSON (format version 34; older files still
 load, with their accent colors moved to the new names and their card text
 color given to every card).
+
+## Typography
+
+The **Typography** tab sets fonts, sizes, weights, line height, letter and
+word spacing, style, case, and color for headings, paragraphs, and other
+text. Pick an area, then an element:
+
+- **Site defaults (sitewide)** style every page: bare `h1`–`h6`, `p`, and the
+  other elements, saved to the typography section of `sitewide.css`. They are
+  as weak as a tag rule, so anything set for an area below wins.
+- The **page, hero, and sections** are saved with the theme group and written
+  to `groups.css`. **Within** narrows the rules to one card or the
+  subsection.
+- The **header and footer** are sitewide, saved to `sitewide.css`.
+
+The **Accent 1–3** elements set the font of the accent buttons (the
+background class of the Accent presets, `bg-accent-01-01` and so on), so an
+accent link keeps the accent's font rather than the link's. **Menu header**
+sets a site menu's top-level items (the `menu-header` class); **Eyebrow 1–3**
+the `eyebrow-1` to `eyebrow-3` classes; **Input label** and **Input text** the
+form fields' `label` and the text typed into `input`, `textarea`, and
+`select`.

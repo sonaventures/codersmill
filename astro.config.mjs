@@ -131,15 +131,19 @@ export default defineConfig({
     "/website-builder/colors/": "/website-builder/custom-colors/",
     "/themebuilder/themebuilder/": "/website-builder/theme-builder/",
     "/typographybuilder/typograhybuilding/":
-      "/website-builder/typography-builder/",
+      "/website-builder/theme-builder/",
     "/website-builder/typograhybuilding/":
-      "/website-builder/typography-builder/",
+      "/website-builder/theme-builder/",
     "/website-builder/formbuilder/": "/website-builder/form-builder/",
     "/website-builder/pagebuilder/": "/website-builder/page-builder/",
     "/website-builder/sitenavbuilder/": "/website-builder/sitenav-builder/",
     "/website-builder/themebuilder/": "/website-builder/theme-builder/",
     "/website-builder/typographybuilder/":
-      "/website-builder/typography-builder/",
+      "/website-builder/theme-builder/",
+    // The Typography Builder became the Theme Builder's Typography tab.
+    "/website-builder/typography-builder/": "/website-builder/theme-builder/",
+    "/docs/website-builder/typography-builder/":
+      "/docs/website-builder/theme-builder/",
   },
   integrations: [
     alpine({ entrypoint: "/src/entrypoint" }),

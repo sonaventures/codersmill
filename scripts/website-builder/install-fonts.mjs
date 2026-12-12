@@ -135,7 +135,7 @@ function main() {
     [...originalTypography.matchAll(fontOptions)].length !== 1
   ) {
     throw new Error(
-      "Could not locate the font token block and Typography Builder font list.",
+      "Could not locate the font token block and the typography font list.",
     );
   }
   const { dependencies = {} } = JSON.parse(read("package.json"));
@@ -181,11 +181,11 @@ function main() {
   if (typography !== originalTypography)
     writeFileSync(join(root, typographyPath), typography);
   console.log(
-    `Ready in Typography Builder: ${ids.map((id) => `font-${id}`).join(", ")}.`,
+    `Ready in the Theme Builder's Typography tab: ${ids.map((id) => `font-${id}`).join(", ")}.`,
   );
   if (missing.length)
     console.log(
-      "If Astro was running during installation, restart it before reopening Typography Builder.",
+      "If Astro was running during installation, restart it before reopening the Theme Builder.",
     );
 }
 

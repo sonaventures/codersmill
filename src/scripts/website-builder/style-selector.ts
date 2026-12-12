@@ -64,6 +64,10 @@ import {
   parseSitewideAreas,
   parseSitewideCss,
   parseSitewideLayout,
+  parseSitewideTypography,
+  sitewideColorTokens,
+  sitewideTypographyCss,
+  type SitewideTypography,
   sitewideAreas,
   sitewideAreasCss,
   sitewideCss,
@@ -192,6 +196,12 @@ if (root) {
   let sitewide: SitewideThemes = createDefaultSitewideThemes();
   // The header and footer are sitewide too: colors and typography.
   let sitewideStyles: SitewideAreaStyles = createDefaultSitewideAreas();
+  // The site defaults for h1-h6, p, and so on: sitewide.css's typography.
+  let siteTypography: SitewideTypography = {
+    version: 1,
+    defaults: {},
+    sections: {},
+  };
   let sitewideDirty = false;
   let sitewideReady = false;
   document.documentElement.dataset.sitewidePreview = "";
@@ -283,7 +293,7 @@ if (root) {
     sitewideDirty = true;
     onSitewideChange();
     message(
-      "Unsaved sitewide changes (content width, CTA colors, header, or footer). Select Save to sitewide.css to keep them; they are not saved with a theme group.",
+      "Unsaved sitewide changes (content width, CTA, text and heading colors, site typography, header, or footer). Select Save to sitewide.css to keep them; they are not saved with a theme group.",
     );
   };
   const markChanged = (role: ColorRole) =>
@@ -473,7 +483,10 @@ if (root) {
       get<HTMLElement>(
         `[data-control-group="${group.key}"] legend`,
       ).textContent =
-        group.key === "brand" || group.key === "cta" || group.key === "contrast"
+        group.key === "brand" ||
+        group.key === "cta" ||
+        group.key === "siteInk" ||
+        group.key === "contrast"
           ? group.label
           : `${group.label} / ${selectedLabel}`;
       const targetGroup = get<HTMLOptGroupElement>(
@@ -490,11 +503,16 @@ if (root) {
       if (color === "theme") page.style.removeProperty(`--${token}`);
       else page.style.setProperty(`--${token}`, color);
     }
+    // The CTA colors apply in the Global area's sample; the text and
+    // heading colors are the page's and sections' theme default, so they
+    // apply to the whole preview, as sitewide.css does on the site.
     const globalArea = get<HTMLElement>('[data-region="global"]');
-    for (const { key, token } of sitewideColorRoles) {
-      const color = sitewide[currentTheme()][key];
-      if (color === "theme") globalArea.style.removeProperty(`--${token}`);
-      else globalArea.style.setProperty(`--${token}`, color);
+    for (const role of sitewideColorRoles) {
+      const color = sitewide[currentTheme()][role.key];
+      const element = "tokens" in role ? preview : globalArea;
+      for (const token of sitewideColorTokens(role))
+        if (color === "theme") element.style.removeProperty(`--${token}`);
+        else element.style.setProperty(`--${token}`, color);
     }
     for (const { key: region } of regions) {
       const element = get<HTMLElement>(`[data-region="${region}"]`);
@@ -682,14 +700,16 @@ if (root) {
   }
 
   const nativePreviewControls = "button, a, summary";
-  // In the Global area only the CTA buttons have controls.
+  // In the Global area only the CTA buttons and the sitewide text and
+  // heading samples have controls.
   const previewTargets = [
     ...preview.querySelectorAll<HTMLElement>(
       "[data-region], [data-sample-role], .sample-card, .sample-subsection, .sample-buttons button, .sample-logo .text-brand-01, .sample-logo .text-brand-02, .sample-navigation summary, a:not(.sample-logo), p, .sample-code, .sample-heading-level, h1, h2, h3, h4",
     ),
   ].filter(
     (target) =>
-      !target.closest('[data-region="global"]') || target.matches("[data-cta]"),
+      !target.closest('[data-region="global"]') ||
+      target.matches("[data-cta], [data-sample-role]"),
   );
   for (const target of previewTargets) {
     const role = previewTargetRole(target);
@@ -831,8 +851,8 @@ if (root) {
       return false;
     }
     try {
-      // Typography can also change in the Typography Builder. Keep the latest
-      // saved typography for every group except the one saved from here.
+      // Keep the latest saved typography (from another tab) for every group
+      // except the one saved from here.
       const stored = localStorage.getItem(themeGroupsStorageKey);
       const latest = stored ? parseThemeGroups(stored) : [];
       next = next.map((group) => ({
@@ -887,13 +907,27 @@ if (root) {
   ];
   const typographyPreview = document.createElement("style");
   document.head.append(typographyPreview);
-  const typographyRegion = () => typographyArea.value as keyof GroupTypography;
+  // An area of a theme group, the header or footer, or "site": the site
+  // defaults, saved to sitewide.css's typography section.
+  type TypographyArea = keyof GroupTypography | "site";
+  type TypographyStore = Partial<
+    Record<string, Record<string, Record<string, string>>>
+  >;
+  const typographyRegion = () => typographyArea.value as TypographyArea;
+  const isSiteTypography = (region: string) => region === "site";
+  // Saved to sitewide.css rather than with a theme group.
+  const isSitewideTypography = (region: string) =>
+    isSiteTypography(region) || isSitewideArea(region);
+  const typographyAreaLabel = (region: string) =>
+    isSiteTypography(region)
+      ? "Site defaults"
+      : (regions.find(({ key }) => key === region)?.label ?? "this area");
   // "Within": the whole area, or one of its cards or the subsection.
   const typographyCard = get<HTMLSelectElement>("#theme-typography-card");
-  const typographyKey = (): keyof GroupTypography => {
+  const typographyKey = (): string => {
     const region = typographyRegion();
     const card = cardTargets.find(({ key }) => key === typographyCard.value);
-    return card && !isSitewideArea(region)
+    return card && !isSitewideTypography(region)
       ? cardTypographyKey(region as SectionIdRegion, card.key)
       : region;
   };
@@ -907,20 +941,29 @@ if (root) {
       `[data-theme-typography-custom="${key}"]`,
     );
 
-  // Typography rules for an area: the header and footer's are sitewide.
-  type TypographyArea = keyof GroupTypography;
-  const areaTypography = (region: TypographyArea) =>
-    isSitewideArea(region)
-      ? sitewideStyles.typography
-      : (typography as Partial<
-          Record<TypographyArea, Record<string, Record<string, string>>>
-        >);
+  // Typography rules for an area: the site defaults and the header and
+  // footer's are sitewide.
+  const siteRules: TypographyStore = {
+    get site() {
+      return siteTypography.defaults;
+    },
+    set site(rules) {
+      siteTypography.defaults = rules ?? {};
+    },
+  };
+  const areaTypography = (region: TypographyArea): TypographyStore =>
+    isSiteTypography(region)
+      ? siteRules
+      : isSitewideArea(region)
+        ? (sitewideStyles.typography as TypographyStore)
+        : (typography as TypographyStore);
+  // The areas the color controls also edit (not the site defaults).
   const typographyAreas = [
     ...classGroupAreas.map(({ region }) => region),
     ...sitewideAreas.map(({ region }) => region),
   ] as TypographyArea[];
   const markTypographyChange = (region: TypographyArea) =>
-    isSitewideArea(region) ? markSitewideDirty() : markDirty();
+    isSitewideTypography(region) ? markSitewideDirty() : markDirty();
 
   function tidyTypography(source: GroupTypography): GroupTypography {
     const tidy: GroupTypography = {};
@@ -955,6 +998,19 @@ if (root) {
     sampleAccents[element] ?? typographySelector(element);
   function renderTypographyPreview() {
     const rules: string[] = [];
+    // The site defaults first: as strong as the page's rules, so they beat
+    // the sample's own styles, and every area's rules after them win.
+    for (const element of typographyElements) {
+      const declarations = Object.entries(
+        siteTypography.defaults[element] ?? {},
+      )
+        .map(([key, value]) => `  ${key}: ${value};`)
+        .join("\n");
+      if (declarations)
+        rules.push(
+          `:is(#selector-global, #selector-sample-page) ${previewSelector(element)}:not([data-studio-chrome] *) {\n${declarations}\n}`,
+        );
+    }
     for (const region of typographyAreas) {
       const scope =
         region === "page"
@@ -997,8 +1053,8 @@ if (root) {
   }
 
   function renderTypography() {
-    // The header and footer have no cards.
-    typographyCard.disabled = isSitewideArea(typographyRegion());
+    // The site defaults, header and footer have no cards.
+    typographyCard.disabled = isSitewideTypography(typographyRegion());
     if (typographyCard.disabled) typographyCard.value = "";
     const styles =
       areaTypography(typographyRegion())[typographyKey()]?.[
@@ -1018,8 +1074,11 @@ if (root) {
         custom.removeAttribute("aria-invalid");
       }
     }
+    const region = typographyRegion();
     get<HTMLElement>("#theme-typography-context").textContent =
-      `Typography for ${regions.find(({ key }) => key === typographyRegion())?.label ?? "this area"}${typographyCard.value ? ` / ${typographyCard.selectedOptions[0]?.text}` : ""} / ${typographyLabel(typographyElement.value)}, saved with the theme group. Blank fields follow ${typographyCard.value ? "the area's typography" : "the site-wide defaults from the Typography Builder"}.`;
+      isSiteTypography(region)
+        ? `Site defaults / ${typographyLabel(typographyElement.value)}: applies on every page, saved to sitewide.css. Typography set for a theme group area, the header, or the footer overrides it.`
+        : `Typography for ${typographyAreaLabel(region)}${typographyCard.value ? ` / ${typographyCard.selectedOptions[0]?.text}` : ""} / ${typographyLabel(typographyElement.value)}, ${isSitewideArea(region) ? "saved to sitewide.css" : "saved with the theme group"}. Blank fields follow ${typographyCard.value ? "the area's typography" : "the site defaults"}.`;
     renderTypographyPreview();
   }
 
@@ -1062,11 +1121,15 @@ if (root) {
   }
   typographyElement.addEventListener("change", renderTypography);
   typographyCard.addEventListener("change", renderTypography);
-  // The Typography tab's area and the color controls' editing area match.
+  // The Typography tab's area and the color controls' editing area match;
+  // the site defaults go with the Global area.
   typographyArea.addEventListener("change", () => {
     renderTypography();
-    if (area.value !== typographyArea.value) {
-      area.value = typographyArea.value;
+    const colorArea = isSiteTypography(typographyArea.value)
+      ? "global"
+      : typographyArea.value;
+    if (area.value !== colorArea) {
+      area.value = colorArea;
       area.dispatchEvent(new Event("change"));
     }
   });
@@ -1077,16 +1140,17 @@ if (root) {
   const typographySaveHint = get<HTMLElement>("#theme-typography-save-hint");
   function renderTypographySave() {
     const region = typographyRegion();
-    const label =
-      regions.find(({ key }) => key === region)?.label ?? "this area";
-    const sitewideArea = isSitewideArea(region);
+    const label = typographyAreaLabel(region);
+    const sitewideArea = isSitewideTypography(region);
     const unsaved = sitewideArea ? sitewideDirty : dirty;
     typographyState.textContent = unsaved ? "Unsaved changes" : "Saved";
     typographyState.dataset.state = unsaved ? "unsaved" : "saved";
     if (sitewideArea) {
       typographySave.textContent = "Save to sitewide.css";
       typographySave.disabled = !sitewideReady;
-      typographySaveHint.textContent = `The ${label.toLowerCase()} is sitewide: its typography is saved to src/styles/themes/sitewide.css, with its colors and content width.`;
+      typographySaveHint.textContent = isSiteTypography(region)
+        ? "The site defaults are saved to the typography section of src/styles/themes/sitewide.css and apply on every page."
+        : `The ${label.toLowerCase()} is sitewide: its typography is saved to src/styles/themes/sitewide.css, with its colors and content width.`;
       return;
     }
     const group = groups.find(({ id }) => id === selectedId);
@@ -1103,7 +1167,9 @@ if (root) {
   // Clicking the preview also picks the area and element in this tab: the
   // area clicked in, and the element when the tab lists it (a heading's
   // level label picks the heading under it).
-  function selectTypographyTarget(target: HTMLElement, region: EditingArea) {
+  function selectTypographyTarget(target: HTMLElement, editing: EditingArea) {
+    // The Global area's text and headings are the site defaults.
+    const region = editing === "global" ? "site" : editing;
     if (![...typographyArea.options].some((option) => option.value === region))
       return;
     typographyArea.value = region;
@@ -1138,7 +1204,7 @@ if (root) {
   }
   typographyArea.addEventListener("change", renderTypographySave);
   typographySave.addEventListener("click", () => {
-    if (isSitewideArea(typographyRegion())) {
+    if (isSitewideTypography(typographyRegion())) {
       void saveSitewide();
       return;
     }
@@ -1166,12 +1232,15 @@ if (root) {
   renderTypography();
 
   area.addEventListener("change", () => {
+    const typographyFor = isGlobalArea() ? "site" : area.value;
     if (
-      typographyAreas.some((region) => region === area.value) &&
-      typographyArea.value !== area.value
+      (isGlobalArea() ||
+        typographyAreas.some((region) => region === area.value)) &&
+      typographyArea.value !== typographyFor
     ) {
-      typographyArea.value = area.value;
+      typographyArea.value = typographyFor;
       renderTypography();
+      renderTypographySave();
     }
     renderColors();
 
@@ -1438,7 +1507,7 @@ if (root) {
     );
   });
   // Writes a saved group's classes to src/styles/themes/groups.css, using
-  // the latest typography saved by the Typography Builder.
+  // the latest typography saved in this browser.
   async function writeGroupClasses(saved: ThemeGroup): Promise<string[]> {
     let group = saved;
     const stored = localStorage.getItem(themeGroupsStorageKey);
@@ -1529,7 +1598,7 @@ if (root) {
   ];
   const renderSitewideSave = (saving = false) => {
     renderTypographySave();
-    if (saving && isSitewideArea(typographyRegion()))
+    if (saving && isSitewideTypography(typographyRegion()))
       typographySave.disabled = true;
     for (const button of sitewideButtons)
       button.disabled = saving || !sitewideReady;
@@ -1552,10 +1621,12 @@ if (root) {
       const saved = parseSitewideCss(css);
       const savedStyles = parseSitewideAreas(css);
       const savedWidth = parseSitewideLayout(css);
+      const savedTypography = parseSitewideTypography(css);
       if (!sitewideDirty) {
         sitewide = saved;
         sitewideStyles = savedStyles;
         siteWidth = savedWidth;
+        siteTypography = savedTypography;
       }
       sitewideReady = true;
       renderSitewideSave();
@@ -1574,21 +1645,19 @@ if (root) {
     renderSitewideSave(true);
     try {
       themesFolder ??= await getThemesFolder();
-      // Keep the Typography Builder's section of the file.
       const existing = await readTextFile(themesFolder, sitewideCssFile);
+      const tidyRules = (rules: Record<string, Record<string, string>>) =>
+        Object.fromEntries(
+          Object.entries(rules ?? {}).filter(
+            ([, styles]) => Object.keys(styles).length,
+          ),
+        );
       const tidyStyles = {
         colors: sitewideStyles.colors,
         widths: sitewideStyles.widths,
         typography: Object.fromEntries(
           Object.entries(sitewideStyles.typography)
-            .map(([region, rules]) => [
-              region,
-              Object.fromEntries(
-                Object.entries(rules ?? {}).filter(
-                  ([, styles]) => Object.keys(styles).length,
-                ),
-              ),
-            ])
+            .map(([region, rules]) => [region, tidyRules(rules ?? {})])
             .filter(([, rules]) => Object.keys(rules).length),
         ),
       };
@@ -1597,17 +1666,24 @@ if (root) {
         sitewideCssFile,
         writeSitewideSection(
           writeSitewideSection(
-            sitewideCss(sitewide, existing),
-            "areas",
-            sitewideAreasCss(tidyStyles),
+            writeSitewideSection(
+              sitewideCss(sitewide, existing),
+              "areas",
+              sitewideAreasCss(tidyStyles),
+            ),
+            "layout",
+            sitewideLayoutCss(siteWidth),
           ),
-          "layout",
-          sitewideLayoutCss(siteWidth),
+          "typography",
+          sitewideTypographyCss({
+            ...siteTypography,
+            defaults: tidyRules(siteTypography.defaults),
+          }),
         ),
       );
       sitewideDirty = false;
       message(
-        "Saved the content width, CTA colors, header, and footer to src/styles/themes/sitewide.css (its typography section was kept). They apply on every page, whatever theme group is used.",
+        "Saved the content width, CTA, text and heading colors, site typography, header, and footer to src/styles/themes/sitewide.css. They apply on every page, whatever theme group is used.",
       );
     } catch (error) {
       if (error instanceof DOMException && error.name === "AbortError")

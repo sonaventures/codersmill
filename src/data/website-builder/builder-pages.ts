@@ -15,12 +15,7 @@ export const builderPages = [
     label: "Theme Builder",
     href: "/website-builder/theme-builder/",
     description:
-      "Create theme groups and save them as classes for the page builder.",
-  },
-  {
-    label: "Typography Builder",
-    href: "/website-builder/typography-builder/",
-    description: "Set site-wide typography and section-specific overrides.",
+      "Create theme groups with their colors and typography, and set the sitewide styles.",
   },
   {
     label: "Page Builder",

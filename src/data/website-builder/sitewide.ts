@@ -18,31 +18,29 @@ import {
   svgTypeCss,
 } from "./group-classes.ts";
 import {
+  parseTypography,
+  serializeTypography,
   typographyRulesCss,
   validateTypographyRules,
 } from "./typography-builder.js";
 
 /**
- * Sitewide colors (CTA 01–03) for the light and dark themes, edited in the
- * Theme Builder's Global area and saved to src/styles/themes/sitewide.css.
- * They are not part of any theme group, so they apply on every page.
+ * Sitewide colors (CTA 01–03, and the text and heading colors) for the light
+ * and dark themes, edited in the Theme Builder's Global area and saved to
+ * src/styles/themes/sitewide.css. They are not part of any theme group, so
+ * they apply on every page.
  */
 export type SitewideThemes = Record<Theme, SitewideColors>;
-
-// Sitewide typography (site-wide defaults and older section ID rules) is
-// written by the Typography Builder into the "typography" section, using
-// serializeTypography from typography-builder.js.
 
 export const sitewideCssFile = "sitewide.css";
 
 export const sitewideCssHeader = `/*
  * Sitewide styles: they apply on every page whatever theme group is used.
- * The Theme Builder writes the "layout" section (the content width), the
- * "colors" section (CTA 01-03) and the "areas" section (header and
- * footer); the Typography Builder writes the
- * "typography" section. Each builder replaces only its own sections. The
- * Theme Builder sets data-sitewide-preview on <html> while it previews
- * unsaved changes, which turns these rules off.
+ * The Theme Builder writes every section: "layout" (the content width),
+ * "colors" (CTA 01-03, text and headings), "areas" (header and footer) and
+ * "typography" (the site defaults for h1-h6, p, and so on). The Theme
+ * Builder sets data-sitewide-preview on <html> while it previews unsaved
+ * changes, which turns these rules off.
  */
 `;
 
@@ -114,13 +112,27 @@ export function createDefaultSitewideThemes(): SitewideThemes {
   };
 }
 
+/**
+ * The variables a sitewide color sets: its own, or for a text or heading
+ * color the page's and every section's.
+ */
+export function sitewideColorTokens(
+  role: (typeof sitewideColorRoles)[number],
+): readonly string[] {
+  return "tokens" in role ? role.tokens : [role.token];
+}
+
 /** The colors section of sitewide.css. "Theme default" colors are left out. */
 export function sitewideColorsCss(themes: SitewideThemes): string {
   return (["light", "dark"] as const)
     .map((theme) => {
       const lines = sitewideColorRoles
         .filter(({ key }) => themes[theme][key] !== "theme")
-        .map(({ key, token }) => `  --${token}: ${themes[theme][key]};`);
+        .flatMap((role) =>
+          sitewideColorTokens(role).map(
+            (token) => `  --${token}: ${themes[theme][role.key]};`,
+          ),
+        );
       return `${selectors[theme]} {\n${lines.join("\n")}${lines.length ? "\n" : ""}}`;
     })
     .join("\n");
@@ -164,6 +176,33 @@ export function parseSitewideCss(css: string): SitewideThemes {
     }
   }
   return themes;
+}
+
+// --- Typography -------------------------------------------------------------
+
+/**
+ * The site defaults' rules (h1, p, ...) turn off while the Theme Builder
+ * previews, like the other sections; :where keeps them as weak as a bare tag
+ * rule, so a theme group's area typography still wins.
+ */
+export const sitewideTypographyScope = ":where(:root:not([data-sitewide-preview])) ";
+
+/** The typography section of sitewide.css: the site defaults and settings. */
+export function sitewideTypographyCss(config: SitewideTypography): string {
+  return serializeTypography(config, sitewideTypographyScope).trim();
+}
+
+/** The site default typography in a sitewide.css (empty if it has none). */
+export function parseSitewideTypography(css: string): SitewideTypography {
+  return parseTypography(readSitewideSection(css, "typography"));
+}
+
+export interface SitewideTypography {
+  version: 1;
+  /** Rules for the whole site: { h1: { "font-size": "2rem" }, ... }. */
+  defaults: TypographyRules;
+  /** Older rules for a section by its ID, kept as they are. */
+  sections: Record<string, TypographyRules>;
 }
 
 // --- Content width ----------------------------------------------------------

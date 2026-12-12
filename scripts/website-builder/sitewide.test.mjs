@@ -186,3 +186,53 @@ test("the sitewide header and footer style their form fields and SVG types", asy
     /:where\(\.sw-footer\) \.svg \{\n {4}fill: var\(--ink-footer-svg-fill\);/,
   );
 });
+
+test("sitewide text and heading colors set the page's and every section's default", async () => {
+  const { sitewideColorsCss } = await import(
+    "../../src/data/website-builder/sitewide.ts"
+  );
+  const themes = createDefaultSitewideThemes();
+  themes.light.siteH1 = "var(--color-sky-900)";
+  themes.dark.siteText = "#ABCDEF";
+  const css = sitewideColorsCss(themes);
+  assert.match(css, /--ink-page-first-header: var\(--color-sky-900\);/);
+  for (const n of ["01", "02", "03", "04", "05", "06"])
+    assert.match(css, new RegExp(`--ink-${n}-h1: var\\(--color-sky-900\\);`));
+  // Not the hero, which keeps its own colors.
+  assert.doesNotMatch(css, /--ink-hero/);
+  assert.match(css, /--ink-page: #ABCDEF;/);
+  assert.match(css, /--ink-06: #ABCDEF;/);
+  const restored = parseSitewideCss(sitewideCss(themes));
+  assert.equal(restored.light.siteH1, "var(--color-sky-900)");
+  assert.equal(restored.dark.siteText, "#abcdef");
+  assert.equal(restored.light.siteH2, "theme");
+});
+
+test("the site defaults typography is weak and turns off while previewing", async () => {
+  const {
+    parseSitewideTypography,
+    sitewideTypographyCss,
+    writeSitewideSection,
+  } = await import("../../src/data/website-builder/sitewide.ts");
+  const config = {
+    version: 1,
+    defaults: { h1: { "font-size": "2.25rem" }, p: { color: "#334155" } },
+    sections: {},
+  };
+  const section = sitewideTypographyCss(config);
+  assert.match(
+    section,
+    /:where\(:root:not\(\[data-sitewide-preview\]\)\) h1 \{\n {2}font-size: 2\.25rem;\n\}/,
+  );
+  const css = writeSitewideSection(
+    sitewideCss(createDefaultSitewideThemes()),
+    "typography",
+    section,
+  );
+  assert.deepEqual(parseSitewideTypography(css), config);
+  assert.deepEqual(parseSitewideTypography(""), {
+    version: 1,
+    defaults: {},
+    sections: {},
+  });
+});

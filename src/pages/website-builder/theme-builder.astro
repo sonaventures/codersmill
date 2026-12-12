@@ -140,6 +140,19 @@ const sampleMenu = [
               Not part of a theme group: these apply on every page, whatever
               theme group is used.
             </p>
+            <div class="sample-site-ink">
+              <p class="sample-kicker">
+                Text and headings / the page and sections' theme default
+              </p>
+              <h1 data-sample-role="siteH1">Heading 1</h1>
+              <h2 data-sample-role="siteH2">Heading 2</h2>
+              <h3 data-sample-role="siteH3">Heading 3</h3>
+              <h4 data-sample-role="siteH4">Heading 4</h4>
+              <p data-sample-role="siteText">
+                Paragraph text. A theme group area left on Theme default uses
+                these colors; one that sets its own keeps it.
+              </p>
+            </div>
             <div class="sample-buttons">
               <button
                 type="button"
@@ -492,8 +505,8 @@ const sampleMenu = [
           </div>
           <div id="sitewide-actions" hidden>
             <p class="control-hint">
-              The CTA colors, header, and footer are sitewide: not saved with a
-              theme group. Save them to{" "}
+              The CTA colors, text and heading colors, header, and footer are
+              sitewide: not saved with a theme group. Save them to{" "}
               <code>src/styles/themes/sitewide.css</code>; they apply on every
               page and in Component Styling whatever theme group is used.
             </p>
@@ -837,14 +850,15 @@ const sampleMenu = [
         hidden
       >
         <p class="control-hint" id="theme-typography-context">
-          Typography for the page, header, hero, each section, and footer, saved
-          with the theme group. Blank fields follow the site-wide defaults from
-          the Typography Builder.
+          Typography for the whole site (Site defaults), and for the page,
+          header, hero, each section, and footer. Blank fields follow the site
+          defaults.
         </p>
         <div class="palette-typography-toolbar">
           <div>
             <label for="theme-typography-area">Area</label>
             <select id="theme-typography-area">
+              <option value="site">Site defaults (sitewide)</option>
               {classGroupAreas.map(({ region, label }) => (
                 <option value={region}>{label}</option>
               ))}

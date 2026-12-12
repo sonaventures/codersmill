@@ -12,5 +12,5 @@ npm run fonts:add -- outfit playfair-display
 ```
 
 It installs the matching Fontsource packages, adds their imports and tokens to
-`fonts.css`, and makes them available in the Typography Builder. Restart the
-dev server afterwards.
+`fonts.css`, and makes them available in the Theme Builder's Typography tab.
+Restart the dev server afterwards.

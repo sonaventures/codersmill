@@ -426,27 +426,33 @@ function quotedAttribute(value) {
   return `"${value.replace(/["\\<>]/g, (character) => `\\${character.codePointAt(0).toString(16)} `)}"`;
 }
 
-export function typographyCss(config, preview = false) {
+/**
+ * CSS for the site defaults and older section ID rules. `scope` goes before
+ * every selector (sitewide.css turns them off while the Theme Builder
+ * previews); `preview` scopes them to a [data-typography-preview] sample.
+ */
+export function typographyCss(config, preview = false, scope = "") {
   validateTypography(config);
   const rules = [];
   const append = (styles, prefix) =>
     rules.push(...typographyRulesCss(styles, prefix));
-  append(config.defaults, preview ? "[data-typography-preview] " : "");
+  append(config.defaults, preview ? "[data-typography-preview] " : scope);
   for (const [id, styles] of Object.entries(config.sections)) {
     append(
       styles,
       preview
         ? `[data-typography-preview] section[data-typography-section=${quotedAttribute(id)}] `
-        : `section[id=${quotedAttribute(id)}] `,
+        : `${scope}section[id=${quotedAttribute(id)}] `,
     );
   }
   return rules.join("\n\n");
 }
 
+// The settings comment that starts the typography section of sitewide.css.
 const marker = "/* typography-builder: ";
 
-export function serializeTypography(config) {
-  const css = typographyCss(config);
+export function serializeTypography(config, scope = "") {
+  const css = typographyCss(config, false, scope);
   return `${marker}${encodeURIComponent(JSON.stringify(config))} */\n\n${css}\n`;
 }
 

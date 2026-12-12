@@ -136,7 +136,38 @@ export const sitewideColorRoles = [
     token: "cta-03-hover-text",
     group: "cta",
   },
+  ...sitewideInkRoles(),
 ] as const;
+
+/**
+ * Sitewide text and heading colors: the theme default for the page and
+ * sections 01-06 (not the hero, which keeps its own). Each sets the page's
+ * variable (its token) and the same variable of every section (tokens), so
+ * an area left on "Theme default" in a theme group uses it, and an area
+ * whose group sets the color keeps the group's.
+ */
+function sitewideInkRoles() {
+  const sections = ["01", "02", "03", "04", "05", "06"];
+  const role = <K extends string, T extends string>(
+    key: K,
+    label: string,
+    token: T,
+    part: string,
+  ) => ({
+    key,
+    label,
+    token,
+    tokens: [token, ...sections.map((n) => `ink-${n}${part}`)],
+    group: "siteInk" as const,
+  });
+  return [
+    role("siteText", "Paragraph / text", "ink-page", ""),
+    role("siteH1", "H1 heading", "ink-page-first-header", "-h1"),
+    role("siteH2", "H2 heading", "ink-page-second-header", "-h2"),
+    role("siteH3", "H3 heading", "ink-page-third-header", "-h3"),
+    role("siteH4", "H4 heading", "ink-page-forth-header", "-h4"),
+  ] as const;
+}
 
 const contrastColorRoles = [
   {
@@ -1064,6 +1095,7 @@ export const colorRoles = [...groupColorRoles, ...sitewideColorRoles];
 export const roleGroups = [
   { key: "brand", label: "Brand / page-wide" },
   { key: "cta", label: "CTA / sitewide" },
+  { key: "siteInk", label: "Text & headings / sitewide" },
   { key: "contrast", label: "Contrast band / page-wide" },
   { key: "canvas", label: "Canvas" },
   { key: "eyebrow", label: "Eyebrows / .eyebrow-1 to .eyebrow-3" },
@@ -1245,7 +1277,7 @@ export type TypographyRegion = (typeof typographyRegions)[number];
 /** Typography rules for one area: { h1: { "font-size": "2rem" }, ... }. */
 export type TypographyRules = Record<string, Record<string, string>>;
 /**
- * Typography per area, edited in the Typography Builder. Areas left out
+ * Typography per area, edited in the Theme Builder's Typography tab. Areas left out
  * follow the site-wide defaults in sitewide.css. The same in both themes.
  */
 export type GroupTypography = Partial<

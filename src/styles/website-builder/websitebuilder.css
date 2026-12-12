@@ -255,11 +255,41 @@
   border-color: var(--accent-page-focus);
   color: var(--accent-page-focus);
 }
-.selector-shell .sample-global h2 {
+.selector-shell .sample-global > .sample-container > h2 {
   @apply mb-3 font-display text-[1.55rem] leading-[1.2] text-(--sample-h2);
 }
-.selector-shell .sample-global p:not(.sample-kicker) {
+.selector-shell .sample-global > .sample-container > p:not(.sample-kicker) {
   @apply max-w-156 text-[0.85rem] leading-[1.75];
+}
+/* The sitewide text and heading colors, as weak as the site's tag rules so
+   the Site defaults typography preview restyles them. */
+.selector-shell .sample-site-ink {
+  @apply mt-8 grid gap-2 border-t pt-6;
+  border-color: var(--canvas-page-border);
+}
+:where(.selector-shell .sample-site-ink) h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ink-page-first-header);
+}
+:where(.selector-shell .sample-site-ink) h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--ink-page-second-header);
+}
+:where(.selector-shell .sample-site-ink) h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--ink-page-third-header);
+}
+:where(.selector-shell .sample-site-ink) h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink-page-forth-header);
+}
+:where(.selector-shell .sample-site-ink) p:not(.sample-kicker) {
+  @apply max-w-156;
+  color: var(--ink-page);
 }
 .selector-shell .sample-page-intro p:not(.sample-kicker) {
   @apply text-[0.85rem] leading-[1.75];
@@ -1431,66 +1461,6 @@
   align-content: end;
 }
 
-/* Typography Builder */
-:where([data-typography-builder]) .typography-guide-panel {
-  margin-top: 0.5rem;
-}
-
-@media (width < 64rem) {
-  :where([data-typography-builder]) .typography-guide-panel {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: min(20rem, calc(100vw - 3rem));
-    max-height: 55dvh;
-    overflow-y: auto;
-    box-shadow: var(--shadow-lg);
-  }
-}
-
-@media (width >= 64rem) {
-  :where([data-typography-builder])
-    .typography-workspace:has(> .typography-guide[open]) {
-    grid-template-columns: 17rem repeat(2, minmax(0, 1fr));
-  }
-
-  :where([data-typography-builder]) .typography-guide[open] {
-    grid-column: auto;
-    justify-self: stretch;
-  }
-}
-
-:where([data-typography-builder]) #typography-status[data-error] {
-  color: var(--color-red-800);
-  font-weight: 600;
-}
-
-[data-theme="dark"]
-  :where([data-typography-builder])
-  #typography-status[data-error] {
-  color: var(--color-red-300);
-}
-
-:where([data-typography-builder]) .typography-control {
-  width: 100%;
-  min-width: 0;
-  border: 1px solid var(--canvas-page-border);
-  border-radius: 0.25rem;
-  background: var(--canvas-page);
-  color: var(--ink-page);
-  padding: 0.75rem;
-}
-
-@media (forced-colors: none) {
-  :where([data-typography-builder]) select.typography-control {
-    appearance: none;
-    padding-right: 2.5rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%2364748b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 0.75rem center;
-    background-size: 1rem;
-  }
-}
 /* Builder home workspace */
 :root[data-builder-embedded] :is([data-studio-header], [data-studio-footer]) {
   display: none;
@@ -1606,8 +1576,7 @@
     [data-palette-editor],
     [data-page-builder],
     [data-form-inspector],
-    [data-form-bulk-dialog],
-    .typography-guide
+    [data-form-bulk-dialog]
   ) {
     --canvas-page: var(--builder-surface);
     --color-canvas-page: var(--canvas-page);
