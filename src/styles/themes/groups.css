@@ -2649,16 +2649,18 @@
   --accent-01-02-shadow: transparent;
   --ink-01: var(--color-limecream-800);
   --ink-01-h2: var(--color-smartblue-700);
-  --ink-01-h3: var(--color-limecream-600);
+  --ink-01-h3: var(--color-radioactive-500);
   --ink-01-h4: var(--color-smartblue-700);
   --ink-01-highlight: var(--color-energeticorange-500);
-  --ink-01-eyebrow-1: var(--color-limecream-600);
+  --ink-01-eyebrow-1: var(--color-radioactive-600);
   --canvas-01-card-01-shadow: transparent;
   --canvas-01-card-02-shadow: transparent;
-  --ink-01-card-01: var(--color-limecream-800);
-  --ink-card-01: var(--color-limecream-800);
-  --ink-01-card-01-h3: var(--color-limecream-600);
-  --ink-card-01-h3: var(--color-limecream-600);
+  --ink-01-card-01: var(--color-limecream-700);
+  --ink-card-01: var(--color-limecream-700);
+  --ink-01-card-01-h2: var(--color-radioactive-600);
+  --ink-card-01-h2: var(--color-radioactive-600);
+  --ink-01-card-01-h3: var(--color-smartblue-600);
+  --ink-card-01-h3: var(--color-smartblue-600);
   --ink-01-button-svg-fill: var(--color-radioactive-800);
   --ink-01-button-svg-stroke: transparent;
   --ink-01-button-svg-fill-hover: var(--color-radioactive-900);
@@ -4660,7 +4662,7 @@
   font-family: var(--font-roboto-condensed);
   font-size: 1.875rem;
   font-weight: 500;
-  letter-spacing: 0.025em;
+  letter-spacing: 0.05em;
   line-height: 2.25rem;
 }
 .sg-codersmill-hero h3 {
@@ -4679,7 +4681,8 @@
   font-family: var(--font-inter);
   letter-spacing: 0.025em;
   word-spacing: var(--word-spacing-wide);
-  line-height: 1.5rem;
+  line-height: 2rem;
+  font-size: 1.125rem;
 }
 .sg-codersmill-hero pre {
   font-family: var(--font-roboto-mono);
@@ -4794,7 +4797,7 @@
 }
 .sg-codersmill-section-1 :where(.bg-canvas-01-card-01) p {
   font-family: var(--font-inter);
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: 300;
 }
 .sg-codersmill-section-2 h2 {

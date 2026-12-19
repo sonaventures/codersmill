@@ -5700,11 +5700,11 @@
             "text": "var(--color-limecream-800)",
             "h1": "theme",
             "h2": "var(--color-smartblue-700)",
-            "h3": "var(--color-limecream-600)",
+            "h3": "var(--color-radioactive-500)",
             "h4": "var(--color-smartblue-700)",
             "muted": "theme",
             "highlight": "var(--color-energeticorange-500)",
-            "eyebrow1Text": "var(--color-limecream-600)",
+            "eyebrow1Text": "var(--color-radioactive-600)",
             "eyebrow1Background": "theme",
             "eyebrow1Border": "theme",
             "eyebrow2Text": "theme",
@@ -5725,9 +5725,9 @@
             "subsection": "theme",
             "subsectionBorder": "theme",
             "subsectionShadow": "theme",
-            "card1Text": "var(--color-limecream-800)",
-            "card1H2": "theme",
-            "card1H3": "var(--color-limecream-600)",
+            "card1Text": "var(--color-limecream-700)",
+            "card1H2": "var(--color-radioactive-600)",
+            "card1H3": "var(--color-smartblue-600)",
             "card1Strong": "theme",
             "card1Em": "theme",
             "card1Pre": "theme",
@@ -9851,7 +9851,7 @@
             "font-family": "var(--font-roboto-condensed)",
             "font-size": "1.875rem",
             "font-weight": "500",
-            "letter-spacing": "0.025em",
+            "letter-spacing": "0.05em",
             "line-height": "2.25rem"
           },
           "h3": {
@@ -9870,7 +9870,8 @@
             "font-family": "var(--font-inter)",
             "letter-spacing": "0.025em",
             "word-spacing": "var(--word-spacing-wide)",
-            "line-height": "1.5rem"
+            "line-height": "2rem",
+            "font-size": "1.125rem"
           },
           "pre": {
             "font-family": "var(--font-roboto-mono)"
@@ -10034,7 +10035,7 @@
         "section1/card1": {
           "p": {
             "font-family": "var(--font-inter)",
-            "font-size": "1rem",
+            "font-size": "0.875rem",
             "font-weight": "300"
           },
           "h2": {
