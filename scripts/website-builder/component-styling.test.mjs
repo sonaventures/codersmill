@@ -234,3 +234,40 @@ test("a submit input marked cta-button suggests the CTA 01 style", () => {
   assert.doesNotMatch(styled, /cta-button/);
   assert.match(styled, /class="px-5 py-3 [^"]*bg-cta-01/);
 });
+
+test("elements know the card they sit in, and its styles are named after it", async () => {
+  const { cardOf, cardStylePresets } = await import(
+    "../../src/data/website-builder/component-styling.js"
+  );
+  const source = `<section>
+  <div class="p-4 bg-canvas-01-card-02">
+    <img src="/a.png"><br>
+    <Wrapper><a href="#">In the card</a></Wrapper>
+    <div class="bg-canvas-01-subsection"><p>Nested</p></div>
+    <svg><path d="M0 0" /></svg>
+    <h3>After the nested one</h3>
+  </div>
+  <a href="#">Outside</a>
+</section>`;
+  const elements = findStyleableElements(source);
+  const card = (text) =>
+    cardOf(
+      elements,
+      elements.findLast((element) => element.text === text),
+    );
+  assert.deepEqual(card("In the card"), {
+    key: "card-02",
+    label: "Card 02",
+    line: 2,
+  });
+  assert.equal(card("Nested").key, "subsection");
+  assert.equal(card("After the nested one").key, "card-02");
+  assert.equal(card("Outside"), null);
+  // The same classes as the plain preset: cards.css gives them the card's
+  // colors, so only Accent 1 and 2 are listed, not the area's Accent 3.
+  const presets = cardStylePresets(card("In the card"));
+  const accent = presets.find(({ key }) => key === "accent-01");
+  assert.equal(accent.label, "Card 02 accent 1 button");
+  assert.match(accent.classes, /bg-accent-01-01 /);
+  assert.ok(!presets.some(({ key }) => key === "accent-03"));
+});

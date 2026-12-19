@@ -2,6 +2,8 @@ import groupsCssFallback from "../../styles/themes/groups.css?raw";
 import { parseGroupClasses } from "../../data/website-builder/group-classes";
 import {
   applyThemeClasses,
+  cardOf,
+  cardStylePresets,
   elementKinds,
   findStyleableElements,
   markerOf,
@@ -612,7 +614,7 @@ function classesFor(element) {
     : themeClassesOf(element.classValue).classes.join(" ");
 }
 
-function presetSelect(element, value) {
+function presetSelect(element, value, card) {
   const select = document.createElement("select");
   select.className = "styling-input";
   select.setAttribute(
@@ -624,13 +626,28 @@ function presetSelect(element, value) {
   const custom = new Option("Custom classes", "");
   custom.disabled = true;
   select.append(custom);
+  // Inside a card, the styles that take the card's own colors come first,
+  // named after it, instead of under their usual names.
+  const cardPresets = card ? cardStylePresets(card) : [];
+  if (card) {
+    const optgroup = document.createElement("optgroup");
+    optgroup.label = `${card.label} styles`;
+    for (const { key, label } of cardPresets.toSorted(
+      (a, b) => (b.group === element.kind) - (a.group === element.kind),
+    ))
+      optgroup.append(new Option(label, key));
+    select.append(optgroup);
+  }
   // The element's own kind first, then the rest.
   const order = [
     element.kind,
     ...elementKinds.map(({ key }) => key).filter((key) => key !== element.kind),
   ];
   for (const kind of order) {
-    const presets = stylePresets.filter(({ group }) => group === kind);
+    const presets = stylePresets.filter(
+      ({ key, group }) =>
+        group === kind && !cardPresets.some((preset) => preset.key === key),
+    );
     if (!presets.length) continue;
     const optgroup = document.createElement("optgroup");
     optgroup.label = kindLabel.get(kind);
@@ -640,6 +657,15 @@ function presetSelect(element, value) {
   }
   select.value = preset;
   return select;
+}
+
+// Says which card's colors an element takes, or how to get a card's.
+function cardHint(element, card) {
+  if (card)
+    return `Inside ${card.label} (line ${card.line}): the ${card.label} styles use its own colors from the Theme Builder. Ones left on Theme default there are the section's.`;
+  return ["actions", "headings", "text"].includes(element.kind)
+    ? "Not inside a card. To use a card's accents and text colors, first give the container around this element a Card 01-03 or Subsection style."
+    : "";
 }
 
 function markerHint(element) {
@@ -696,7 +722,18 @@ function renderSelected() {
     return;
   }
 
-  const select = presetSelect(element, value);
+  // Containers with their unsaved styles, so a card counts right away.
+  const elements = currentElements();
+  const card = cardOf(elements, elements[element.index]);
+  const inCard = cardHint(element, card);
+  if (inCard) {
+    const note = document.createElement("span");
+    note.className = "text-sm";
+    note.dataset.cardHint = card?.key ?? "";
+    note.textContent = inCard;
+    wrapper.append(note);
+  }
+  const select = presetSelect(element, value, card);
   const input = document.createElement("textarea");
   input.rows = 3;
   input.className = "styling-input font-mono text-xs";

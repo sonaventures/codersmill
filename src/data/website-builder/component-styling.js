@@ -332,6 +332,56 @@ export const stylePresets = [
     classes: "anchor-svg",
   },
 ];
+
+/**
+ * The cards and the subsection with colors of their own in the Theme Builder.
+ * Inside one, found by its background class, cards.css points the shared
+ * accent and text variables at the card's, so these presets take its colors.
+ */
+const cardPresetKeys = ["card-01", "card-02", "card-03", "subsection"];
+const cardStyleLabels = {
+  "accent-01": "accent 1 button",
+  "accent-02": "accent 2 button",
+  h2: "H2 heading color",
+  h3: "H3 heading color",
+  text: "text",
+  muted: "muted text",
+  highlight: "highlight text",
+  blockquote: "quote text",
+  "accent-canvas": "accent 1 canvas",
+};
+
+/**
+ * The card an element sits in: the closest container with a card's or the
+ * subsection's background, as { key, label, line }, or null.
+ */
+export function cardOf(elements, element) {
+  for (const index of element.ancestors) {
+    const container = elements[index];
+    const classes = container.classValue.split(/\s+/);
+    const key = cardPresetKeys.find((name) =>
+      classes.includes(`bg-canvas-01-${name}`),
+    );
+    if (key)
+      return {
+        key,
+        label: stylePresets.find((preset) => preset.key === key).label,
+        line: container.line,
+      };
+  }
+  return null;
+}
+
+/** The presets that take a card's own colors inside it, named after it. */
+export function cardStylePresets(card) {
+  return stylePresets
+    .filter(({ key }) => Object.hasOwn(cardStyleLabels, key))
+    .map((preset) => ({
+      ...preset,
+      label: `${card.label} ${cardStyleLabels[preset.key]}`,
+    }));
+}
+
 const svgTypeNames = new Set([
   "svg",
   "svg-2",
@@ -492,6 +542,11 @@ function skipExpression(source, start) {
   return source.length;
 }
 
+// Tags that never have a closing tag, so nothing sits inside them.
+const voidTags = new Set(
+  "area base br col embed hr img input link meta source track wbr".split(" "),
+);
+
 // A short description of what an element shows, e.g. its text or {title}.
 function elementText(source, tag) {
   if (tag.selfClosing || ["input", "textarea", "select"].includes(tag.name)) {
@@ -517,10 +572,12 @@ function elementText(source, tag) {
  * The elements in a component's markup that can take theme classes, in
  * source order. Frontmatter, scripts, styles, comments, and child components
  * (capitalized tags) are skipped. Elements whose class is an {expression} or
- * class:list are listed but cannot be edited here.
+ * class:list are listed but cannot be edited here. `ancestors` has the
+ * indexes of the listed elements around each one, closest first.
  */
 export function findStyleableElements(source) {
   const elements = [];
+  const open = []; // the tags around the current position: { name, index }
   let index = 0;
   const frontmatter = /^---\r?\n[\s\S]*?\r?\n---/.exec(source);
   if (frontmatter) index = frontmatter[0].length;
@@ -540,6 +597,15 @@ export function findStyleableElements(source) {
       index = next + 1;
       continue;
     }
+    const closing = /^<\/([A-Za-z][\w.:-]*)/.exec(
+      source.slice(next, next + 80),
+    )?.[1];
+    if (closing) {
+      const at = open.findLastIndex(({ name }) => name === closing);
+      if (at !== -1) open.length = at;
+      index = next + 1;
+      continue;
+    }
     const tag = readTag(source, next);
     if (!tag) {
       index = next + 1;
@@ -556,6 +622,12 @@ export function findStyleableElements(source) {
       /^(?:span|i)$/.test(tag.name) &&
       /(?:^|\s)icon-\[/.test(classAttr?.value ?? "");
     const kind = iconSpan ? "icons" : kindByTag.get(tag.name.toLowerCase());
+    const ancestors = open
+      .filter((container) => container.index !== -1)
+      .map((container) => container.index)
+      .reverse();
+    if (!tag.selfClosing && tag.name !== "svg" && !voidTags.has(tag.name))
+      open.push({ name: tag.name, index: kind ? elements.length : -1 });
     if (!kind) continue;
     const dynamicClass = tag.attributes.some(
       ({ name, dynamic }) =>
@@ -565,6 +637,7 @@ export function findStyleableElements(source) {
       index: elements.length,
       tag: tag.name.toLowerCase(),
       kind,
+      ancestors,
       start: next,
       tagEnd: tag.end,
       nameEnd: next + 1 + tag.name.length,
