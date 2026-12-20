@@ -2140,6 +2140,9 @@
   --ink-01-eyebrow-3: var(--ink-page-eyebrow-3);
   --canvas-01-eyebrow-3: var(--canvas-page-eyebrow-3);
   --canvas-01-eyebrow-3-border: var(--canvas-page-eyebrow-3-border);
+  --ink-01-subhead: var(--ink-page-subhead);
+  --canvas-01-subhead: var(--canvas-page-subhead);
+  --canvas-01-subhead-border: var(--canvas-page-subhead-border);
   --canvas-01-card-01: var(--canvas-page-card-01);
   --canvas-01-card-01-border: var(--canvas-page-card-01-border);
   --canvas-01-card-01-shadow: var(--canvas-page-card-01-shadow);
@@ -2264,6 +2267,9 @@
   --ink-01-eyebrow-3: var(--ink-page-eyebrow-3);
   --canvas-01-eyebrow-3: var(--canvas-page-eyebrow-3);
   --canvas-01-eyebrow-3-border: var(--canvas-page-eyebrow-3-border);
+  --ink-01-subhead: var(--ink-page-subhead);
+  --canvas-01-subhead: var(--canvas-page-subhead);
+  --canvas-01-subhead-border: var(--canvas-page-subhead-border);
   --canvas-01-card-01: var(--canvas-page-card-01);
   --canvas-01-card-01-border: var(--canvas-page-card-01-border);
   --canvas-01-card-01-shadow: var(--canvas-page-card-01-shadow);
@@ -2408,6 +2414,9 @@
   --ink-01-eyebrow-3: var(--ink-hero-eyebrow-3);
   --canvas-01-eyebrow-3: var(--canvas-hero-eyebrow-3);
   --canvas-01-eyebrow-3-border: var(--canvas-hero-eyebrow-3-border);
+  --ink-01-subhead: var(--ink-hero-subhead);
+  --canvas-01-subhead: var(--canvas-hero-subhead);
+  --canvas-01-subhead-border: var(--canvas-hero-subhead-border);
   --canvas-01-card-01: var(--color-mutedteal-50);
   --canvas-01-card-01-border: var(--color-radioactive-500);
   --canvas-01-card-02: var(--color-coolsteel-50);
@@ -2571,6 +2580,9 @@
   --ink-01-eyebrow-3: var(--ink-hero-eyebrow-3);
   --canvas-01-eyebrow-3: var(--canvas-hero-eyebrow-3);
   --canvas-01-eyebrow-3-border: var(--canvas-hero-eyebrow-3-border);
+  --ink-01-subhead: var(--ink-hero-subhead);
+  --canvas-01-subhead: var(--canvas-hero-subhead);
+  --canvas-01-subhead-border: var(--canvas-hero-subhead-border);
   --canvas-01-subsection: var(--canvas-hero-subsection);
   --canvas-01-subsection-border: var(--canvas-hero-subsection-border);
   --canvas-01-subsection-shadow: var(--canvas-hero-subsection-shadow);
@@ -2653,6 +2665,7 @@
   --ink-01-h4: var(--color-smartblue-700);
   --ink-01-highlight: var(--color-energeticorange-500);
   --ink-01-eyebrow-1: var(--color-limecream-700);
+  --ink-01-subhead: var(--color-limecream-700);
   --canvas-01-card-01-shadow: transparent;
   --canvas-01-card-02-shadow: transparent;
   --ink-01-card-01: var(--color-limecream-800);
@@ -2744,6 +2757,9 @@
   --ink-01-eyebrow-3: var(--ink-02-eyebrow-3);
   --canvas-01-eyebrow-3: var(--canvas-02-eyebrow-3);
   --canvas-01-eyebrow-3-border: var(--canvas-02-eyebrow-3-border);
+  --ink-01-subhead: var(--ink-02-subhead);
+  --canvas-01-subhead: var(--canvas-02-subhead);
+  --canvas-01-subhead-border: var(--canvas-02-subhead-border);
   --canvas-01-card-01: var(--canvas-02-card-01);
   --canvas-01-card-01-border: var(--canvas-02-card-01-border);
   --canvas-01-card-01-shadow: var(--canvas-02-card-01-shadow);
@@ -2792,8 +2808,8 @@
   --ink-01-svg-01: var(--ink-02-svg-01, currentColor);
   --ink-01-svg-02: var(--ink-02-svg-02, var(--canvas-01));
   --ink-01-svg-03: var(--ink-02-svg-03, currentColor);
-  --ink-02-svg-fill: var(--color-smartblue-700);
-  --ink-01-svg-fill: var(--color-smartblue-700);
+  --ink-02-svg-fill: var(--color-smartblue-600);
+  --ink-01-svg-fill: var(--color-smartblue-600);
   --ink-02-svg-stroke: transparent;
   --ink-01-svg-stroke: transparent;
   --ink-02-svg-fill-hover: var(--color-smartblue-500);
@@ -2878,6 +2894,9 @@
   --ink-01-eyebrow-3: var(--ink-02-eyebrow-3);
   --canvas-01-eyebrow-3: var(--canvas-02-eyebrow-3);
   --canvas-01-eyebrow-3-border: var(--canvas-02-eyebrow-3-border);
+  --ink-01-subhead: var(--ink-02-subhead);
+  --canvas-01-subhead: var(--canvas-02-subhead);
+  --canvas-01-subhead-border: var(--canvas-02-subhead-border);
   --canvas-01-card-01: var(--canvas-02-card-01);
   --canvas-01-card-01-border: var(--canvas-02-card-01-border);
   --canvas-01-card-01-shadow: var(--canvas-02-card-01-shadow);
@@ -2984,8 +3003,8 @@
   --accent-01-03-shadow: var(--accent-03-03-shadow);
   --accent-01-03-active-border: var(--accent-03-03-active-border);
   --accent-01-focus: var(--accent-03-focus);
-  --ink-03: var(--color-limecream-700);
-  --ink-01: var(--color-limecream-700);
+  --ink-03: var(--color-limecream-800);
+  --ink-01: var(--color-limecream-800);
   --ink-03-h1: var(--color-smartblue-800);
   --ink-01-h1: var(--color-smartblue-800);
   --ink-03-h2: var(--color-smartblue-800);
@@ -3004,6 +3023,10 @@
   --ink-01-eyebrow-3: var(--ink-03-eyebrow-3);
   --canvas-01-eyebrow-3: var(--canvas-03-eyebrow-3);
   --canvas-01-eyebrow-3-border: var(--canvas-03-eyebrow-3-border);
+  --ink-03-subhead: var(--color-limecream-700);
+  --ink-01-subhead: var(--color-limecream-700);
+  --canvas-01-subhead: var(--canvas-03-subhead);
+  --canvas-01-subhead-border: var(--canvas-03-subhead-border);
   --canvas-01-card-01: var(--canvas-03-card-01);
   --canvas-01-card-01-border: var(--canvas-03-card-01-border);
   --canvas-01-card-01-shadow: var(--canvas-03-card-01-shadow);
@@ -3016,6 +3039,8 @@
   --canvas-01-subsection: var(--canvas-03-subsection);
   --canvas-01-subsection-border: var(--canvas-03-subsection-border);
   --canvas-01-subsection-shadow: var(--canvas-03-subsection-shadow);
+  --ink-03-card-01: var(--color-limecream-700);
+  --ink-card-01: var(--color-limecream-700);
   --ink-01-strong: var(--ink-03-strong);
   --ink-01-em: var(--ink-03-em);
   --ink-01-code: var(--ink-03-code);
@@ -3041,12 +3066,14 @@
   --ink-01-svg-01: var(--ink-03-svg-01, currentColor);
   --ink-01-svg-02: var(--ink-03-svg-02, var(--canvas-01));
   --ink-01-svg-03: var(--ink-03-svg-03, currentColor);
-  --ink-03-svg-fill: var(--color-smartblue-600);
-  --ink-01-svg-fill: var(--color-smartblue-600);
+  --ink-03-svg-fill: var(--color-smartblue-500);
+  --ink-01-svg-fill: var(--color-smartblue-500);
   --ink-03-svg-stroke: transparent;
   --ink-01-svg-stroke: transparent;
-  --ink-01-svg-fill-hover: var(--ink-03-svg-fill-hover);
-  --ink-01-svg-fill-active: var(--ink-03-svg-fill-active);
+  --ink-03-svg-fill-hover: var(--color-smartblue-600);
+  --ink-01-svg-fill-hover: var(--color-smartblue-600);
+  --ink-03-svg-fill-active: var(--color-smartblue-600);
+  --ink-01-svg-fill-active: var(--color-smartblue-600);
   --ink-01-svg-stroke-hover: var(--ink-03-svg-stroke-hover);
   --ink-01-svg-stroke-active: var(--ink-03-svg-stroke-active);
   --ink-01-svg-2-fill: var(--ink-03-svg-2-fill);
@@ -3119,6 +3146,9 @@
   --ink-01-eyebrow-3: var(--ink-03-eyebrow-3);
   --canvas-01-eyebrow-3: var(--canvas-03-eyebrow-3);
   --canvas-01-eyebrow-3-border: var(--canvas-03-eyebrow-3-border);
+  --ink-01-subhead: var(--ink-03-subhead);
+  --canvas-01-subhead: var(--canvas-03-subhead);
+  --canvas-01-subhead-border: var(--canvas-03-subhead-border);
   --canvas-01-card-01: var(--canvas-03-card-01);
   --canvas-01-card-01-border: var(--canvas-03-card-01-border);
   --canvas-01-card-01-shadow: var(--canvas-03-card-01-shadow);
@@ -3241,6 +3271,9 @@
   --ink-01-eyebrow-3: var(--ink-04-eyebrow-3);
   --canvas-01-eyebrow-3: var(--canvas-04-eyebrow-3);
   --canvas-01-eyebrow-3-border: var(--canvas-04-eyebrow-3-border);
+  --ink-01-subhead: var(--ink-04-subhead);
+  --canvas-01-subhead: var(--canvas-04-subhead);
+  --canvas-01-subhead-border: var(--canvas-04-subhead-border);
   --canvas-01-card-01: var(--canvas-04-card-01);
   --canvas-01-card-01-border: var(--canvas-04-card-01-border);
   --canvas-01-card-01-shadow: var(--canvas-04-card-01-shadow);
@@ -3357,6 +3390,9 @@
   --ink-01-eyebrow-3: var(--ink-04-eyebrow-3);
   --canvas-01-eyebrow-3: var(--canvas-04-eyebrow-3);
   --canvas-01-eyebrow-3-border: var(--canvas-04-eyebrow-3-border);
+  --ink-01-subhead: var(--ink-04-subhead);
+  --canvas-01-subhead: var(--canvas-04-subhead);
+  --canvas-01-subhead-border: var(--canvas-04-subhead-border);
   --canvas-01-card-01: var(--canvas-04-card-01);
   --canvas-01-card-01-border: var(--canvas-04-card-01-border);
   --canvas-01-card-01-shadow: var(--canvas-04-card-01-shadow);
@@ -3470,6 +3506,9 @@
   --ink-01-eyebrow-3: var(--ink-05-eyebrow-3);
   --canvas-01-eyebrow-3: var(--canvas-05-eyebrow-3);
   --canvas-01-eyebrow-3-border: var(--canvas-05-eyebrow-3-border);
+  --ink-01-subhead: var(--ink-05-subhead);
+  --canvas-01-subhead: var(--canvas-05-subhead);
+  --canvas-01-subhead-border: var(--canvas-05-subhead-border);
   --canvas-01-card-01: var(--canvas-05-card-01);
   --canvas-01-card-01-border: var(--canvas-05-card-01-border);
   --canvas-01-card-01-shadow: var(--canvas-05-card-01-shadow);
@@ -3583,6 +3622,9 @@
   --ink-01-eyebrow-3: var(--ink-05-eyebrow-3);
   --canvas-01-eyebrow-3: var(--canvas-05-eyebrow-3);
   --canvas-01-eyebrow-3-border: var(--canvas-05-eyebrow-3-border);
+  --ink-01-subhead: var(--ink-05-subhead);
+  --canvas-01-subhead: var(--canvas-05-subhead);
+  --canvas-01-subhead-border: var(--canvas-05-subhead-border);
   --canvas-01-card-01: var(--canvas-05-card-01);
   --canvas-01-card-01-border: var(--canvas-05-card-01-border);
   --canvas-01-card-01-shadow: var(--canvas-05-card-01-shadow);
@@ -3696,6 +3738,9 @@
   --ink-01-eyebrow-3: var(--ink-06-eyebrow-3);
   --canvas-01-eyebrow-3: var(--canvas-06-eyebrow-3);
   --canvas-01-eyebrow-3-border: var(--canvas-06-eyebrow-3-border);
+  --ink-01-subhead: var(--ink-06-subhead);
+  --canvas-01-subhead: var(--canvas-06-subhead);
+  --canvas-01-subhead-border: var(--canvas-06-subhead-border);
   --canvas-01-card-01: var(--canvas-06-card-01);
   --canvas-01-card-01-border: var(--canvas-06-card-01-border);
   --canvas-01-card-01-shadow: var(--canvas-06-card-01-shadow);
@@ -3809,6 +3854,9 @@
   --ink-01-eyebrow-3: var(--ink-06-eyebrow-3);
   --canvas-01-eyebrow-3: var(--canvas-06-eyebrow-3);
   --canvas-01-eyebrow-3-border: var(--canvas-06-eyebrow-3-border);
+  --ink-01-subhead: var(--ink-06-subhead);
+  --canvas-01-subhead: var(--canvas-06-subhead);
+  --canvas-01-subhead-border: var(--canvas-06-subhead-border);
   --canvas-01-card-01: var(--canvas-06-card-01);
   --canvas-01-card-01-border: var(--canvas-06-card-01-border);
   --canvas-01-card-01-shadow: var(--canvas-06-card-01-shadow);
@@ -4431,6 +4479,24 @@
   :root:not([data-theme="dark"]) :where(.sg-codersmill-section-3) .svg :is(path, circle, ellipse, rect, polygon, polyline, line, text):not([stroke="none"], mask *, clipPath *) {
     stroke: var(--ink-03-svg-stroke);
   }
+  :root:not([data-theme="dark"]) :where(.sg-codersmill-section-3) :is(a, button, summary):is(:hover, :focus-visible) .svg {
+    fill: var(--ink-03-svg-fill-hover);
+  }
+  :root:not([data-theme="dark"]) :where(.sg-codersmill-section-3) :is(a, button, summary):is(:hover, :focus-visible) .svg :is(path, circle, ellipse, rect, polygon, polyline, line, text):not([fill="none"], mask *, clipPath *) {
+    fill: var(--ink-03-svg-fill-hover);
+  }
+  :root:not([data-theme="dark"]) :where(.sg-codersmill-section-3) :is(a, button, summary):is(:hover, :focus-visible) [class*="icon-["].svg {
+    color: var(--ink-03-svg-fill-hover);
+  }
+  :root:not([data-theme="dark"]) :where(.sg-codersmill-section-3) :is(a, button, summary):active .svg {
+    fill: var(--ink-03-svg-fill-active);
+  }
+  :root:not([data-theme="dark"]) :where(.sg-codersmill-section-3) :is(a, button, summary):active .svg :is(path, circle, ellipse, rect, polygon, polyline, line, text):not([fill="none"], mask *, clipPath *) {
+    fill: var(--ink-03-svg-fill-active);
+  }
+  :root:not([data-theme="dark"]) :where(.sg-codersmill-section-3) :is(a, button, summary):active [class*="icon-["].svg {
+    color: var(--ink-03-svg-fill-active);
+  }
 }
 @layer base {
   :where(.sg-codersmill-section-4) {
@@ -4815,6 +4881,12 @@
   font-size: 1rem;
   font-weight: 500;
 }
+.sg-codersmill-section-1 .subhead {
+  font-family: var(--font-noto-sans);
+  font-size: 1.25rem;
+  font-weight: 500;
+  word-spacing: var(--word-spacing-wide);
+}
 .sg-codersmill-section-1 :where(.bg-canvas-01-card-01) h2 {
   font-family: var(--font-roboto-mono);
   font-size: 1rem;
@@ -4855,6 +4927,21 @@
   font-size: 1.875rem;
 }
 .sg-codersmill-section-3 p {
+  font-family: var(--font-inter);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.75rem;
+  letter-spacing: 0.025em;
+}
+.sg-codersmill-section-3 .subhead {
+  font-size: 1.25rem;
   font-family: var(--font-noto-sans);
+  word-spacing: var(--word-spacing-wide);
+  font-weight: 500;
+}
+.sg-codersmill-section-3 :where(.bg-canvas-01-card-01) p {
+  font-family: var(--font-inter);
+  font-size: 1rem;
+  font-weight: 300;
 }
 /* end theme-group: codersmill */
