@@ -2652,11 +2652,11 @@
   --ink-01-h3: var(--color-radioactive-500);
   --ink-01-h4: var(--color-smartblue-700);
   --ink-01-highlight: var(--color-energeticorange-500);
-  --ink-01-eyebrow-1: var(--color-radioactive-600);
+  --ink-01-eyebrow-1: var(--color-limecream-700);
   --canvas-01-card-01-shadow: transparent;
   --canvas-01-card-02-shadow: transparent;
-  --ink-01-card-01: var(--color-limecream-700);
-  --ink-card-01: var(--color-limecream-700);
+  --ink-01-card-01: var(--color-limecream-800);
+  --ink-card-01: var(--color-limecream-800);
   --ink-01-card-01-h2: var(--color-radioactive-600);
   --ink-card-01-h2: var(--color-radioactive-600);
   --ink-01-card-01-h3: var(--color-smartblue-600);
@@ -2693,25 +2693,34 @@
   --accent-01-01-active-border: var(--color-energeticorange-500);
   --accent-02-02: var(--color-coolsteel-50);
   --accent-01-02: var(--color-coolsteel-50);
-  --accent-01-02-hover: var(--accent-02-02-hover);
-  --accent-01-02-border: var(--accent-02-02-border);
-  --accent-01-02-hover-border: var(--accent-02-02-hover-border);
+  --accent-02-02-hover: var(--color-coolsteel-100);
+  --accent-01-02-hover: var(--color-coolsteel-100);
+  --accent-02-02-border: var(--color-coolsteel-500);
+  --accent-01-02-border: var(--color-coolsteel-500);
+  --accent-02-02-hover-border: var(--color-coolsteel-500);
+  --accent-01-02-hover-border: var(--color-coolsteel-500);
   --accent-01-02-text: var(--accent-02-02-text);
   --accent-01-02-hover-text: var(--accent-02-02-hover-text);
   --accent-01-02-shadow: var(--accent-02-02-shadow);
   --accent-02-02-active-border: var(--color-coolsteel-500);
   --accent-01-02-active-border: var(--color-coolsteel-500);
-  --accent-02-03: var(--color-radioactive-300);
-  --accent-01-03: var(--color-radioactive-300);
-  --accent-02-03-hover: var(--color-radioactive-500);
-  --accent-01-03-hover: var(--color-radioactive-500);
-  --accent-01-03-border: var(--accent-02-03-border);
-  --accent-01-03-hover-border: var(--accent-02-03-hover-border);
-  --accent-01-03-text: var(--accent-02-03-text);
-  --accent-01-03-hover-text: var(--accent-02-03-hover-text);
-  --accent-01-03-shadow: var(--accent-02-03-shadow);
+  --accent-02-03: var(--color-softlinen-300);
+  --accent-01-03: var(--color-softlinen-300);
+  --accent-02-03-hover: var(--color-softlinen-400);
+  --accent-01-03-hover: var(--color-softlinen-400);
+  --accent-02-03-border: var(--color-softlinen-500);
+  --accent-01-03-border: var(--color-softlinen-500);
+  --accent-02-03-hover-border: var(--color-softlinen-500);
+  --accent-01-03-hover-border: var(--color-softlinen-500);
+  --accent-02-03-text: var(--color-softlinen-900);
+  --accent-01-03-text: var(--color-softlinen-900);
+  --accent-02-03-hover-text: var(--color-softlinen-950);
+  --accent-01-03-hover-text: var(--color-softlinen-950);
+  --accent-02-03-shadow: transparent;
+  --accent-01-03-shadow: transparent;
   --accent-01-03-active-border: var(--accent-02-03-active-border);
-  --accent-01-focus: var(--accent-02-focus);
+  --accent-02-focus: transparent;
+  --accent-01-focus: transparent;
   --ink-02: var(--color-limecream-800);
   --ink-01: var(--color-limecream-800);
   --ink-02-h1: var(--color-smartblue-700);
@@ -2783,13 +2792,14 @@
   --ink-01-svg-01: var(--ink-02-svg-01, currentColor);
   --ink-01-svg-02: var(--ink-02-svg-02, var(--canvas-01));
   --ink-01-svg-03: var(--ink-02-svg-03, currentColor);
-  --ink-02-svg-fill: var(--color-energeticorange-600);
-  --ink-01-svg-fill: var(--color-energeticorange-600);
+  --ink-02-svg-fill: var(--color-smartblue-700);
+  --ink-01-svg-fill: var(--color-smartblue-700);
   --ink-02-svg-stroke: transparent;
   --ink-01-svg-stroke: transparent;
-  --ink-01-svg-fill-hover: var(--ink-02-svg-fill-hover);
-  --ink-02-svg-fill-active: var(--color-energeticorange-500);
-  --ink-01-svg-fill-active: var(--color-energeticorange-500);
+  --ink-02-svg-fill-hover: var(--color-smartblue-500);
+  --ink-01-svg-fill-hover: var(--color-smartblue-500);
+  --ink-02-svg-fill-active: var(--color-smartblue-500);
+  --ink-01-svg-fill-active: var(--color-smartblue-500);
   --ink-02-svg-stroke-hover: transparent;
   --ink-01-svg-stroke-hover: transparent;
   --ink-02-svg-stroke-active: transparent;
@@ -2812,13 +2822,14 @@
   --ink-01-button-svg-fill-active: var(--ink-02-button-svg-fill-active);
   --ink-01-button-svg-stroke-hover: var(--ink-02-button-svg-stroke-hover);
   --ink-01-button-svg-stroke-active: var(--ink-02-button-svg-stroke-active);
-  --ink-02-anchor-svg-fill: var(--color-energeticorange-700);
-  --ink-01-anchor-svg-fill: var(--color-energeticorange-700);
+  --ink-02-anchor-svg-fill: var(--color-energeticorange-600);
+  --ink-01-anchor-svg-fill: var(--color-energeticorange-600);
   --ink-02-anchor-svg-stroke: transparent;
   --ink-01-anchor-svg-stroke: transparent;
-  --ink-02-anchor-svg-fill-hover: var(--color-energeticorange-600);
-  --ink-01-anchor-svg-fill-hover: var(--color-energeticorange-600);
-  --ink-01-anchor-svg-fill-active: var(--ink-02-anchor-svg-fill-active);
+  --ink-02-anchor-svg-fill-hover: var(--color-energeticorange-500);
+  --ink-01-anchor-svg-fill-hover: var(--color-energeticorange-500);
+  --ink-02-anchor-svg-fill-active: var(--color-energeticorange-500);
+  --ink-01-anchor-svg-fill-active: var(--color-energeticorange-500);
   --ink-01-anchor-svg-stroke-hover: var(--ink-02-anchor-svg-stroke-hover);
   --ink-01-anchor-svg-stroke-active: var(--ink-02-anchor-svg-stroke-active);
 }
@@ -4265,6 +4276,15 @@
   :root:not([data-theme="dark"]) :where(.sg-codersmill-section-2) .svg :is(path, circle, ellipse, rect, polygon, polyline, line, text):not([stroke="none"], mask *, clipPath *) {
     stroke: var(--ink-02-svg-stroke);
   }
+  :root:not([data-theme="dark"]) :where(.sg-codersmill-section-2) :is(a, button, summary):is(:hover, :focus-visible) .svg {
+    fill: var(--ink-02-svg-fill-hover);
+  }
+  :root:not([data-theme="dark"]) :where(.sg-codersmill-section-2) :is(a, button, summary):is(:hover, :focus-visible) .svg :is(path, circle, ellipse, rect, polygon, polyline, line, text):not([fill="none"], mask *, clipPath *) {
+    fill: var(--ink-02-svg-fill-hover);
+  }
+  :root:not([data-theme="dark"]) :where(.sg-codersmill-section-2) :is(a, button, summary):is(:hover, :focus-visible) [class*="icon-["].svg {
+    color: var(--ink-02-svg-fill-hover);
+  }
   :root:not([data-theme="dark"]) :where(.sg-codersmill-section-2) :is(a, button, summary):active .svg {
     fill: var(--ink-02-svg-fill-active);
   }
@@ -4309,6 +4329,15 @@
   }
   :root:not([data-theme="dark"]) :where(.sg-codersmill-section-2) :is(a, button, summary):is(:hover, :focus-visible) [class*="icon-["].anchor-svg {
     color: var(--ink-02-anchor-svg-fill-hover);
+  }
+  :root:not([data-theme="dark"]) :where(.sg-codersmill-section-2) :is(a, button, summary):active .anchor-svg {
+    fill: var(--ink-02-anchor-svg-fill-active);
+  }
+  :root:not([data-theme="dark"]) :where(.sg-codersmill-section-2) :is(a, button, summary):active .anchor-svg :is(path, circle, ellipse, rect, polygon, polyline, line, text):not([fill="none"], mask *, clipPath *) {
+    fill: var(--ink-02-anchor-svg-fill-active);
+  }
+  :root:not([data-theme="dark"]) :where(.sg-codersmill-section-2) :is(a, button, summary):active [class*="icon-["].anchor-svg {
+    color: var(--ink-02-anchor-svg-fill-active);
   }
 }
 @layer base {
@@ -4764,8 +4793,9 @@
   letter-spacing: -0.025em;
 }
 .sg-codersmill-section-1 h3 {
-  font-size: 1.5rem;
+  font-size: 1.875rem;
   font-weight: 600;
+  font-family: var(--font-roboto-condensed);
 }
 .sg-codersmill-section-1 h4 {
   font-family: var(--font-roboto-mono);
@@ -4801,21 +4831,30 @@
   font-weight: 300;
 }
 .sg-codersmill-section-2 h2 {
-  font-family: var(--font-jetbrains-mono);
-  font-size: 1.875rem;
+  font-family: var(--font-roboto-mono);
+  font-size: 2.25rem;
   letter-spacing: -0.025em;
   font-weight: 700;
 }
 .sg-codersmill-section-2 p {
-  font-size: 1.125rem;
+  font-size: 1rem;
   font-family: var(--font-inter);
   font-weight: 300;
+  letter-spacing: 0em;
+  line-height: 1.75rem;
+  word-spacing: var(--word-spacing-wide);
 }
 .sg-codersmill-section-3 h2 {
   font-size: 2.25rem;
+  font-family: var(--font-roboto-mono);
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 .sg-codersmill-section-3 h3 {
   font-family: var(--font-roboto-condensed);
   font-size: 1.875rem;
+}
+.sg-codersmill-section-3 p {
+  font-family: var(--font-noto-sans);
 }
 /* end theme-group: codersmill */

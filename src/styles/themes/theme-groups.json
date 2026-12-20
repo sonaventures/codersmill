@@ -5704,7 +5704,7 @@
             "h4": "var(--color-smartblue-700)",
             "muted": "theme",
             "highlight": "var(--color-energeticorange-500)",
-            "eyebrow1Text": "var(--color-radioactive-600)",
+            "eyebrow1Text": "var(--color-limecream-700)",
             "eyebrow1Background": "theme",
             "eyebrow1Border": "theme",
             "eyebrow2Text": "theme",
@@ -5725,7 +5725,7 @@
             "subsection": "theme",
             "subsectionBorder": "theme",
             "subsectionShadow": "theme",
-            "card1Text": "var(--color-limecream-700)",
+            "card1Text": "var(--color-limecream-800)",
             "card1H2": "var(--color-radioactive-600)",
             "card1H3": "var(--color-smartblue-600)",
             "card1Strong": "theme",
@@ -5925,22 +5925,22 @@
             "accent1Shadow": "theme",
             "accent1ActiveBorder": "var(--color-energeticorange-500)",
             "accent2": "var(--color-coolsteel-50)",
-            "accent2Hover": "theme",
-            "accent2Border": "theme",
-            "accent2HoverBorder": "theme",
+            "accent2Hover": "var(--color-coolsteel-100)",
+            "accent2Border": "var(--color-coolsteel-500)",
+            "accent2HoverBorder": "var(--color-coolsteel-500)",
             "accent2Text": "theme",
             "accent2HoverText": "theme",
             "accent2Shadow": "theme",
             "accent2ActiveBorder": "var(--color-coolsteel-500)",
-            "accent3": "var(--color-radioactive-300)",
-            "accent3Hover": "var(--color-radioactive-500)",
-            "accent3Border": "theme",
-            "accent3HoverBorder": "theme",
-            "accent3Text": "theme",
-            "accent3HoverText": "theme",
-            "accent3Shadow": "theme",
+            "accent3": "var(--color-softlinen-300)",
+            "accent3Hover": "var(--color-softlinen-400)",
+            "accent3Border": "var(--color-softlinen-500)",
+            "accent3HoverBorder": "var(--color-softlinen-500)",
+            "accent3Text": "var(--color-softlinen-900)",
+            "accent3HoverText": "var(--color-softlinen-950)",
+            "accent3Shadow": "transparent",
             "accent3ActiveBorder": "theme",
-            "accentFocus": "theme",
+            "accentFocus": "transparent",
             "text": "var(--color-limecream-800)",
             "h1": "var(--color-smartblue-700)",
             "h2": "var(--color-smartblue-700)",
@@ -6125,10 +6125,10 @@
             "svgFill1": "theme",
             "svgFill2": "theme",
             "svgFill3": "theme",
-            "svgIconFill": "var(--color-energeticorange-600)",
+            "svgIconFill": "var(--color-smartblue-700)",
             "svgIconStroke": "transparent",
-            "svgIconFillHover": "theme",
-            "svgIconFillActive": "var(--color-energeticorange-500)",
+            "svgIconFillHover": "var(--color-smartblue-500)",
+            "svgIconFillActive": "var(--color-smartblue-500)",
             "svgIconStrokeHover": "transparent",
             "svgIconStrokeActive": "transparent",
             "svgIcon2Fill": "theme",
@@ -6149,10 +6149,10 @@
             "buttonSvgFillActive": "theme",
             "buttonSvgStrokeHover": "theme",
             "buttonSvgStrokeActive": "theme",
-            "anchorSvgFill": "var(--color-energeticorange-700)",
+            "anchorSvgFill": "var(--color-energeticorange-600)",
             "anchorSvgStroke": "transparent",
-            "anchorSvgFillHover": "var(--color-energeticorange-600)",
-            "anchorSvgFillActive": "theme",
+            "anchorSvgFillHover": "var(--color-energeticorange-500)",
+            "anchorSvgFillActive": "var(--color-energeticorange-500)",
             "anchorSvgStrokeHover": "theme",
             "anchorSvgStrokeActive": "theme"
           },
@@ -9996,8 +9996,9 @@
             "letter-spacing": "-0.025em"
           },
           "h3": {
-            "font-size": "1.5rem",
-            "font-weight": "600"
+            "font-size": "1.875rem",
+            "font-weight": "600",
+            "font-family": "var(--font-roboto-condensed)"
           },
           "h4": {
             "font-family": "var(--font-roboto-mono)",
@@ -10012,24 +10013,33 @@
         },
         "section2": {
           "h2": {
-            "font-family": "var(--font-jetbrains-mono)",
-            "font-size": "1.875rem",
+            "font-family": "var(--font-roboto-mono)",
+            "font-size": "2.25rem",
             "letter-spacing": "-0.025em",
             "font-weight": "700"
           },
           "p": {
-            "font-size": "1.125rem",
+            "font-size": "1rem",
             "font-family": "var(--font-inter)",
-            "font-weight": "300"
+            "font-weight": "300",
+            "letter-spacing": "0em",
+            "line-height": "1.75rem",
+            "word-spacing": "var(--word-spacing-wide)"
           }
         },
         "section3": {
           "h2": {
-            "font-size": "2.25rem"
+            "font-size": "2.25rem",
+            "font-family": "var(--font-roboto-mono)",
+            "font-weight": "700",
+            "letter-spacing": "-0.025em"
           },
           "h3": {
             "font-family": "var(--font-roboto-condensed)",
             "font-size": "1.875rem"
+          },
+          "p": {
+            "font-family": "var(--font-noto-sans)"
           }
         },
         "section1/card1": {
