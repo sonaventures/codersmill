@@ -33,7 +33,7 @@ const cards = cardTargets.filter(({ key }) => key !== "subsection");
       <article
         class="sample-card"
         data-sample-card={card}
-        style={`--card-canvas:var(--sample-${canvas});--card-border:var(--sample-${canvas}Border);--card-shadow:var(--sample-${canvas}Shadow);${inkStyle(target)}`}
+        style={`--card-canvas:var(--sample-${canvas});--card-hover:var(--sample-${canvas}Hover);--card-active:var(--sample-${canvas}Active);--card-border:var(--sample-${canvas}Border);--card-shadow:var(--sample-${canvas}Shadow);${inkStyle(target)}`}
       >
         <p class="card-number" data-sample-role={role(target, "Text")}>
           Card {card}
@@ -94,7 +94,7 @@ const cards = cardTargets.filter(({ key }) => key !== "subsection");
 <article
   class="sample-subsection"
   data-sample-card="subsection"
-  style={`--card-canvas:var(--sample-subsection);--card-border:var(--sample-subsectionBorder);--card-shadow:var(--sample-subsectionShadow);${inkStyle("subsection")}`}
+  style={`--card-canvas:var(--sample-subsection);--card-hover:var(--sample-subsectionHover);--card-active:var(--sample-subsectionActive);--card-border:var(--sample-subsectionBorder);--card-shadow:var(--sample-subsectionShadow);${inkStyle("subsection")}`}
 >
   <p class="card-number" data-sample-role="subsectionText">
     Subsection / large card

@@ -99,6 +99,12 @@ the outer element's background, border, and shadow color, then `p`, `h1`–`h4`,
 `blockquote`, and `hr`. These rules sit in Tailwind's base layer, so a color
 utility on a component's element still wins.
 
+Every background color, such as an area's or a card's background or hover
+background, also has an **Opacity** slider. Below 100%, the color is saved as
+`color-mix(in srgb, <color> 80%, transparent)`, so what is behind it shows
+through. A background left on **Theme default** or **None** has no opacity to
+set.
+
 Each area also has three **accents**, Accent 1–3, for its buttons and
 action links. Each accent has eight colors: background, border, text, and
 shadow, a hover / focus background, border, and text, and an active
@@ -112,7 +118,9 @@ border and shadow, Accent 2 takes the area's background and text, and Accent
 
 To change a card's background in the page, hero, or a section, click an empty
 part of the card in the preview, or choose the area and use **Cards &
-subsections**. Its border and shadow are beside it. The variables name the
+subsections**. Its hover and active (pressed) backgrounds, border, and shadow
+are beside it. Left on **Theme default**, active uses the hover background,
+and hover the card's normal one. The variables name the
 area and the card, e.g. `--canvas-hero-card-01`. Left on **Theme default**, a
 card takes its area's background. On the site, the color shows on containers
 with a Card 01–03 or Subsection style from Component Styling.
@@ -157,7 +165,7 @@ are Accent 2 beside an Accent 3 link; and each has a field and two icons (SVG
 icon 1 and 2). Click any of them to edit its colors.
 
 Groups are kept in the browser and in the project's `theme-groups.json`, and
-can be exported and imported as JSON (format version 35; older files still
+can be exported and imported as JSON (format version 39; older files still
 load, with their accent colors moved to the new names and their card text
 color given to every card).
 

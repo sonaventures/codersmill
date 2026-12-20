@@ -630,6 +630,12 @@
   color: var(--sample-text);
   @apply min-w-0 rounded-xl p-5 wrap-anywhere;
 }
+.selector-shell :is(.sample-card, .sample-subsection):hover {
+  background: var(--card-hover);
+}
+.selector-shell :is(.sample-card, .sample-subsection):active {
+  background: var(--card-active);
+}
 .selector-shell
   :is(.sample-card, .sample-subsection)
   :is(.sample-muted, .sample-quote) {
@@ -817,6 +823,23 @@
 }
 .selector-shell .color-field select {
   @apply m-0 min-w-0;
+}
+/* A background's opacity: label, slider, and the value. */
+.selector-shell .color-opacity {
+  @apply col-span-full grid grid-cols-[auto_minmax(0,1fr)_3rem] items-center gap-2 text-[0.75rem];
+}
+.selector-shell .color-opacity label {
+  @apply col-auto;
+}
+.selector-shell .color-opacity input {
+  @apply m-0 w-full;
+  accent-color: var(--accent-page-focus);
+}
+.selector-shell .color-opacity input:disabled {
+  @apply cursor-not-allowed opacity-50;
+}
+.selector-shell .color-opacity output {
+  @apply text-right tabular-nums;
 }
 .selector-shell .palette-picker {
   @apply fixed left-[calc((100%-var(--selector-panel-width))/2)];

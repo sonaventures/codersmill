@@ -36,6 +36,8 @@ import {
   type ThemeGroup,
   type Theme,
   type ColorRole,
+  splitOpacity,
+  withOpacity,
 } from "../../data/website-builder/theme-groups";
 import {
   typographyElements,
@@ -281,6 +283,9 @@ if (root) {
       setColor(colors, editingArea(), role, value);
     else areaColors(editingArea())[role] = value;
   };
+  // A new color for a background keeps the opacity it had.
+  const keepOpacity = (role: ColorRole, value: string) =>
+    withOpacity(value, splitOpacity(readColor(role)).opacity);
   // Set by the Typography tab, which shows whether its changes are saved.
   let onGroupChange = () => {};
   const markDirty = () => {
@@ -553,7 +558,8 @@ if (root) {
     for (const { key } of colorRoles) {
       const visible = roleVisible(key);
       get<HTMLElement>(`[data-color-field="${key}"]`).hidden = !visible;
-      const color = readColor(key);
+      // A background's opacity has its own slider; the list shows its color.
+      const { base: color, opacity } = splitOpacity(readColor(key));
       const custom = color.startsWith("#");
       const control = get<HTMLSelectElement>(`[data-role-value="${key}"]`);
       setColorOption(control, custom ? "custom" : color);
@@ -569,6 +575,17 @@ if (root) {
       hex.disabled = !custom || !visible;
       hex.removeAttribute("aria-invalid");
       hex.setCustomValidity("");
+      const slider = root.querySelector<HTMLInputElement>(
+        `[data-opacity-role="${key}"]`,
+      );
+      if (slider) {
+        slider.value = String(opacity);
+        // Theme default and transparent have no color to fade.
+        slider.disabled =
+          !visible || color === "theme" || color === "transparent";
+        get<HTMLOutputElement>(`[data-opacity-value="${key}"]`).value =
+          `${opacity}%`;
+      }
       const token = semanticToken(editingArea(), key);
       get<HTMLElement>(`[data-role-token="${key}"]`).textContent =
         token ?? "Preview-only override";
@@ -587,7 +604,7 @@ if (root) {
 
   function focusedPaletteColor(): string {
     const role = paletteTarget.value as ColorRole;
-    const color = readColor(role);
+    const color = splitOpacity(readColor(role)).base;
     if (color !== "theme") return color;
 
     const sitewideRole = isSitewideColorRole(role);
@@ -1276,7 +1293,7 @@ if (root) {
       const value = button.dataset.paletteValue;
       if (!value) throw new Error("Missing palette value.");
       const role = paletteTarget.value as ColorRole;
-      writeColor(role, value);
+      writeColor(role, keepOpacity(role, value));
       renderColors();
       markChanged(role);
     });
@@ -1316,10 +1333,27 @@ if (root) {
         message("Enter a six-digit hex color for this override.");
         return;
       }
-      writeColor(key, value);
+      writeColor(key, keepOpacity(key, value));
       renderColors();
       markChanged(key);
     });
+    const slider = root.querySelector<HTMLInputElement>(
+      `[data-opacity-role="${key}"]`,
+    );
+    if (slider) {
+      const output = get<HTMLOutputElement>(`[data-opacity-value="${key}"]`);
+      slider.addEventListener("focus", () => focusColorRole(key));
+      // The number follows the slider; the colors update when it is let go,
+      // since redrawing them on every step is slow.
+      slider.addEventListener("input", () => {
+        output.value = `${slider.value}%`;
+      });
+      slider.addEventListener("change", () => {
+        writeColor(key, withOpacity(readColor(key), Number(slider.value)));
+        renderColors();
+        markChanged(key);
+      });
+    }
     hex.addEventListener("input", () => {
       const valid = /^#[0-9a-f]{6}$/i.test(hex.value);
       hex.setAttribute("aria-invalid", String(!valid));
@@ -1330,7 +1364,7 @@ if (root) {
         message("Enter a six-digit hex color, such as #317da6.");
         return;
       }
-      writeColor(key, hex.value.toLowerCase());
+      writeColor(key, keepOpacity(key, hex.value.toLowerCase()));
       renderColors();
       markChanged(key);
     });

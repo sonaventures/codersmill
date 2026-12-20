@@ -23,6 +23,7 @@ import { classGroupAreas } from "../../data/website-builder/group-classes";
 import {
   colorRoles,
   defaultColorReference,
+  isBackgroundRole,
   isColorRoleVisible,
   paletteFamilies,
   paletteShades,
@@ -283,13 +284,30 @@ const sampleMenu = [
             <div class="sample-container">
               <p class="sample-kicker">Page canvas</p>
               <div class="sample-eyebrows">
-                <span class="sample-eyebrow sample-eyebrow-1" data-sample-role="eyebrow1Text">Eyebrow 1</span>
-                <span class="sample-eyebrow sample-eyebrow-2" data-sample-role="eyebrow2Text">Eyebrow 2</span>
-                <span class="sample-eyebrow sample-eyebrow-3" data-sample-role="eyebrow3Text">Eyebrow 3</span>
+                <span
+                  class="sample-eyebrow sample-eyebrow-1"
+                  data-sample-role="eyebrow1Text"
+                >
+                  Eyebrow 1
+                </span>
+                <span
+                  class="sample-eyebrow sample-eyebrow-2"
+                  data-sample-role="eyebrow2Text"
+                >
+                  Eyebrow 2
+                </span>
+                <span
+                  class="sample-eyebrow sample-eyebrow-3"
+                  data-sample-role="eyebrow3Text"
+                >
+                  Eyebrow 3
+                </span>
               </div>
               <span class="sample-heading-level">H1</span>
               <h1>A theme with purpose</h1>
-              <p class="sample-subhead" data-sample-role="subheadText">A subhead beneath the heading</p>
+              <p class="sample-subhead" data-sample-role="subheadText">
+                A subhead beneath the heading
+              </p>
               <span class="sample-heading-level">H2</span>
               <h2>Canvas, accent, and ink</h2>
               <span class="sample-heading-level">H3</span>
@@ -492,6 +510,28 @@ const sampleMenu = [
                       disabled
                       required
                     />
+                    {isBackgroundRole(key) && (
+                      <div class="color-opacity">
+                        <label for={`opacity-${key}`}>Opacity</label>
+                        <input
+                          id={`opacity-${key}`}
+                          type="range"
+                          min="0"
+                          max="100"
+                          step="5"
+                          value="100"
+                          data-opacity-role={key}
+                          aria-describedby={`opacity-value-${key}`}
+                        />
+                        <output
+                          id={`opacity-value-${key}`}
+                          for={`opacity-${key}`}
+                          data-opacity-value={key}
+                        >
+                          100%
+                        </output>
+                      </div>
+                    )}
                   </div>
                 ))}
             </fieldset>

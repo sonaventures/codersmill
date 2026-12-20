@@ -199,6 +199,20 @@ export const cardCanvasRoles = [
     group: "cards",
   },
   {
+    key: "cardHover",
+    card: "01",
+    part: "hover",
+    label: "Card 01 hover background",
+    group: "cards",
+  },
+  {
+    key: "cardActive",
+    card: "01",
+    part: "active",
+    label: "Card 01 active background",
+    group: "cards",
+  },
+  {
     key: "cardBorder",
     card: "01",
     part: "border",
@@ -220,6 +234,20 @@ export const cardCanvasRoles = [
     group: "cards",
   },
   {
+    key: "card02Hover",
+    card: "02",
+    part: "hover",
+    label: "Card 02 hover background",
+    group: "cards",
+  },
+  {
+    key: "card02Active",
+    card: "02",
+    part: "active",
+    label: "Card 02 active background",
+    group: "cards",
+  },
+  {
     key: "card02Border",
     card: "02",
     part: "border",
@@ -238,6 +266,20 @@ export const cardCanvasRoles = [
     card: "03",
     part: "background",
     label: "Card 03 background",
+    group: "cards",
+  },
+  {
+    key: "card03Hover",
+    card: "03",
+    part: "hover",
+    label: "Card 03 hover background",
+    group: "cards",
+  },
+  {
+    key: "card03Active",
+    card: "03",
+    part: "active",
+    label: "Card 03 active background",
     group: "cards",
   },
   {
@@ -308,6 +350,16 @@ export const subsectionColorRoles = [
   {
     key: "subsection",
     label: "Subsection background",
+    group: "cards",
+  },
+  {
+    key: "subsectionHover",
+    label: "Subsection hover background",
+    group: "cards",
+  },
+  {
+    key: "subsectionActive",
+    label: "Subsection active background",
     group: "cards",
   },
   {
@@ -555,6 +607,19 @@ function renameSloganKeys(
     ]),
   );
 }
+
+// Added in version 39: hover and active backgrounds for the cards and the
+// subsection.
+const version39ColorRoles = [
+  "cardHover",
+  "cardActive",
+  "card02Hover",
+  "card02Active",
+  "card03Hover",
+  "card03Active",
+  "subsectionHover",
+  "subsectionActive",
+] as const;
 
 // Blockquotes, dividers, list bullets, and text selection.
 export const contentColorRoles = [
@@ -964,6 +1029,9 @@ export function renameAccentColors(
 // the site looks the same by default.
 const detailFallbacks = {
   subsection: "card03",
+  // Active uses the hover background until chosen, and hover the normal one.
+  subsectionHover: "subsection",
+  subsectionActive: "subsectionHover",
   subsectionBorder: "card03Border",
   subsectionShadow: "card03Shadow",
   label: "text",
@@ -1007,6 +1075,8 @@ const detailDefaults = {
 } as const;
 const detailTokens = {
   subsection: "canvas-%-subsection",
+  subsectionHover: "canvas-%-subsection-hover",
+  subsectionActive: "canvas-%-subsection-active",
   subsectionBorder: "canvas-%-subsection-border",
   subsectionShadow: "canvas-%-subsection-shadow",
   label: "ink-%-label",
@@ -1582,7 +1652,16 @@ export function defaultColorReference(region: Region, role: ColorRole): string {
   }
   const card = cardCanvasRoles.find(({ key }) => key === role);
   if (card) {
-    const fallback = defaultColorReference(region, card.part);
+    // Active uses the hover background until chosen, and hover the card's.
+    const base = card.key.replace(/(?:Hover|Active)$/, "");
+    const fallback = defaultColorReference(
+      region,
+      card.part === "active"
+        ? (`${base}Hover` as ColorRole)
+        : card.part === "hover"
+          ? (base as ColorRole)
+          : card.part,
+    );
     return token ? `var(--${token},${fallback})` : fallback;
   }
   if (role in detailFallbacks) {
@@ -1657,13 +1736,59 @@ export function defaultColorReference(region: Region, role: ColorRole): string {
   }
 }
 
-export function isColorValue(value: unknown): value is string {
+/** A palette color or six-digit hex color, without opacity. */
+function isSolidColor(value: string): boolean {
   return (
-    typeof value === "string" &&
-    (value === "theme" ||
-      value === "transparent" ||
-      /^#[0-9a-f]{6}$/i.test(value) ||
-      paletteColors.some((color) => value === `var(--color-${color})`))
+    /^#[0-9a-f]{6}$/i.test(value) ||
+    paletteColors.some((color) => value === `var(--color-${color})`)
+  );
+}
+
+// A color at less than full opacity, as the theme files save it, e.g.
+// color-mix(in srgb, var(--color-sky-500) 80%, transparent).
+const opacityPattern =
+  /^color-mix\(in srgb, (#[0-9a-f]{6}|var\(--color-[a-z0-9-]+\)) (\d{1,2})%, transparent\)$/i;
+
+export function isColorValue(value: unknown): value is string {
+  if (typeof value !== "string") return false;
+  if (value === "theme" || value === "transparent" || isSolidColor(value))
+    return true;
+  const match = opacityPattern.exec(value);
+  return Boolean(match && isSolidColor(match[1]));
+}
+
+/**
+ * A saved color's own color and its opacity (0-100). Theme default and
+ * transparent have no opacity of their own, so they are at 100.
+ */
+export function splitOpacity(value: string): {
+  base: string;
+  opacity: number;
+} {
+  const match = opacityPattern.exec(value);
+  return match
+    ? { base: match[1], opacity: Number(match[2]) }
+    : { base: value, opacity: 100 };
+}
+
+/**
+ * A color at the given opacity (0-100, rounded). At 100, or for Theme default
+ * and transparent, it is the color itself.
+ */
+export function withOpacity(value: string, opacity: number): string {
+  const { base } = splitOpacity(value);
+  const percent = Math.round(Math.min(100, Math.max(0, opacity)));
+  if (percent === 100 || !isSolidColor(base)) return base;
+  const color = base.startsWith("#") ? base.toLowerCase() : base;
+  return `color-mix(in srgb, ${color} ${percent}%, transparent)`;
+}
+
+/** Whether a color is a background, which can be partly see-through. */
+export function isBackgroundRole(role: ColorRole): boolean {
+  const label = colorRoles.find(({ key }) => key === role)?.label ?? "";
+  return (
+    /background/i.test(label) ||
+    ["background", "card", "card02", "card03", "subsection"].includes(role)
   );
 }
 
@@ -1724,12 +1849,13 @@ export function parseThemeGroups(json: string): ThemeGroup[] {
       data.version !== 35 &&
       data.version !== 36 &&
       data.version !== 37 &&
-      data.version !== 38) ||
+      data.version !== 38 &&
+      data.version !== 39) ||
     !Array.isArray(data.groups) ||
     data.groups.length > 100
   ) {
     throw new Error(
-      "Expected a version 1 through 38 theme group file with up to 100 groups.",
+      "Expected a version 1 through 39 theme group file with up to 100 groups.",
     );
   }
   const ids = new Set<string>();
@@ -1809,6 +1935,15 @@ export function parseThemeGroups(json: string): ThemeGroup[] {
               : old.startsWith("#")
                 ? old.toLowerCase()
                 : old;
+            continue;
+          }
+          // Version 39 added the card and subsection hover and active
+          // backgrounds.
+          if (
+            data.version < 39 &&
+            version39ColorRoles.some((key) => key === role)
+          ) {
+            regionColors[role] = "theme";
             continue;
           }
           // Version 37 added the subhead (then the slogan).
@@ -2039,7 +2174,7 @@ export function parseThemeGroups(json: string): ThemeGroup[] {
 }
 
 export function serializeThemeGroups(groups: ThemeGroup[]): string {
-  return JSON.stringify({ version: 38, groups }, null, 2);
+  return JSON.stringify({ version: 39, groups }, null, 2);
 }
 
 /**

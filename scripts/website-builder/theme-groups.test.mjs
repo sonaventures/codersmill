@@ -11,7 +11,9 @@ import {
   defaultRadii,
   getColor,
   interactiveColorRoles,
+  isBackgroundRole,
   isColorRoleVisible,
+  isColorValue,
   mergeThemeGroups,
   parseThemeGroups,
   removeThemeGroupJson,
@@ -20,6 +22,8 @@ import {
   semanticToken,
   setColor,
   serializeThemeGroups,
+  splitOpacity,
+  withOpacity,
 } from "../../src/data/website-builder/theme-groups.ts";
 
 // Accent colors as theme group files saved them before version 28.
@@ -160,7 +164,7 @@ test("transparent selections and Tailwind colors round-trip in both themes", () 
   saved.themes.dark.section3.card03Border = "transparent";
   saved.themes.dark.page.background = "var(--color-sky-500)";
   const json = serializeThemeGroups([saved]);
-  assert.equal(JSON.parse(json).version, 38);
+  assert.equal(JSON.parse(json).version, 39);
   assert.deepEqual(parseThemeGroups(json), [saved]);
 
   const old = group();
@@ -185,7 +189,7 @@ test("imports reject incomplete palettes and unsafe CSS values", () => {
 });
 
 test("imports reject invalid envelopes, duplicate groups, and oversized lists", () => {
-  for (const json of ["null", "[]", "{", '{"version":39,"groups":[]}']) {
+  for (const json of ["null", "[]", "{", '{"version":40,"groups":[]}']) {
     assert.throws(() => parseThemeGroups(json));
   }
   assert.throws(
@@ -243,7 +247,7 @@ test("legacy hex groups migrate without losing colors in either theme", () => {
   assert.equal(restored.themes.light.hero.background, "theme");
   assert.equal(restored.themes.light.section1.card02, "#abcdef");
   assert.equal(restored.themes.light.section1.card03Border, "theme");
-  assert.equal(JSON.parse(serializeThemeGroups([restored])).version, 38);
+  assert.equal(JSON.parse(serializeThemeGroups([restored])).version, 39);
 });
 
 test("brand assignments are page-wide and round-trip independently by theme", () => {
@@ -854,7 +858,7 @@ test("project theme groups merge into a browser's groups without duplicates", ()
 
 test("theme-groups.json gains, replaces, and loses groups", () => {
   const first = upsertThemeGroupJson("", group());
-  assert.equal(JSON.parse(first).version, 38);
+  assert.equal(JSON.parse(first).version, 39);
   const changed = group();
   changed.themes.light.hero.background = "#123456";
   const second = upsertThemeGroupJson(
@@ -1392,4 +1396,90 @@ test("each area has a subhead style that falls back to its muted text", () => {
   const css = generateGroupCss(edited);
   assert.match(css, /--ink-01-subhead: #123456;/);
   assert.match(css, /-hero \.subhead \{\s*font-size: 1\.5rem;/);
+});
+
+test("cards and subsections have hover and active backgrounds in every area", () => {
+  assert.equal(semanticToken("hero", "cardHover"), "canvas-hero-card-01-hover");
+  assert.equal(
+    semanticToken("section3", "subsectionActive"),
+    "canvas-03-subsection-active",
+  );
+  // Active falls back to hover, and hover to the card's background.
+  assert.equal(
+    defaultColorReference("section2", "card02Active"),
+    "var(--canvas-02-card-02-active,var(--canvas-02-card-02-hover,var(--canvas-02-card-02,var(--canvas-02))))",
+  );
+  assert.equal(
+    defaultColorReference("hero", "subsectionActive"),
+    `var(--canvas-hero-subsection-active,var(--canvas-hero-subsection-hover,${defaultColorReference("hero", "subsection")}))`,
+  );
+  // Groups saved before version 39 start on the theme default.
+  const older = group();
+  older.themes.light.hero.cardHover = "#123456";
+  const [restored] = parseThemeGroups(legacyJson(38, [older]));
+  assert.equal(restored.themes.light.hero.cardHover, "theme");
+  const edited = group();
+  edited.themes.light.section2.cardHover = "#123456";
+  edited.themes.dark.section2.subsectionActive = "#654321";
+  assert.deepEqual(parseThemeGroups(serializeThemeGroups([edited])), [edited]);
+  const css = generateGroupCss(edited);
+  assert.match(css, /--canvas-01-card-01-hover: #123456;/);
+  assert.match(css, /--canvas-01-subsection-active: #654321;/);
+});
+
+test("background colors can be saved at less than full opacity", () => {
+  const faded = withOpacity("var(--color-sky-500)", 80);
+  assert.equal(
+    faded,
+    "color-mix(in srgb, var(--color-sky-500) 80%, transparent)",
+  );
+  assert.deepEqual(splitOpacity(faded), {
+    base: "var(--color-sky-500)",
+    opacity: 80,
+  });
+  assert.equal(
+    withOpacity("#ABCDEF", 35.4),
+    "color-mix(in srgb, #abcdef 35%, transparent)",
+  );
+  // A new opacity replaces the old one; 100% is the color itself.
+  assert.equal(withOpacity(faded, 100), "var(--color-sky-500)");
+  assert.equal(
+    withOpacity(faded, 0),
+    "color-mix(in srgb, var(--color-sky-500) 0%, transparent)",
+  );
+  // Theme default and transparent have no color to fade.
+  assert.equal(withOpacity("theme", 50), "theme");
+  assert.equal(withOpacity("transparent", 50), "transparent");
+  assert.deepEqual(splitOpacity("theme"), { base: "theme", opacity: 100 });
+  // Only these exact forms are colors.
+  assert.ok(isColorValue(faded));
+  for (const value of [
+    "color-mix(in srgb, var(--color-sky-500) 100%, transparent)",
+    "color-mix(in srgb, var(--color-not-a-color-500) 50%, transparent)",
+    "color-mix(in srgb, red 50%, transparent)",
+    "color-mix(in srgb, #abcdef 50%, white)",
+    "color-mix(in srgb, #abcdef 50%, transparent); color: red",
+  ])
+    assert.ok(!isColorValue(value), value);
+  // Backgrounds have an opacity; text and borders do not.
+  for (const role of [
+    "background",
+    "card",
+    "cardHover",
+    "subsection",
+    "eyebrow1Background",
+    "inputBackground",
+  ])
+    assert.ok(isBackgroundRole(role), role);
+  for (const role of ["text", "border", "cardBorder", "h1"])
+    assert.ok(!isBackgroundRole(role), role);
+  // It is saved with the group and written to groups.css as is.
+  const edited = group();
+  edited.themes.light.section2.card = faded;
+  edited.themes.dark.hero.background = withOpacity("#123456", 50);
+  assert.deepEqual(parseThemeGroups(serializeThemeGroups([edited])), [edited]);
+  assert.match(
+    generateGroupCss(edited),
+    /--canvas-01-card-01: color-mix\(in srgb, var\(--color-sky-500\) 80%, transparent\);/,
+  );
 });
