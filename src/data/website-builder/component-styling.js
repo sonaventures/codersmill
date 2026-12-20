@@ -211,10 +211,10 @@ export const stylePresets = [
     classes: "eyebrow-3",
   },
   {
-    key: "slogan",
-    label: "Slogan",
+    key: "subhead",
+    label: "Subhead",
     group: "text",
-    classes: "slogan",
+    classes: "subhead",
   },
   {
     key: "label",
@@ -395,13 +395,13 @@ const svgTypeNames = new Set([
   "button-svg",
   "anchor-svg",
 ]);
-// The eyebrow styles (.eyebrow-1 to .eyebrow-3) and the slogan (.slogan),
+// The eyebrow styles (.eyebrow-1 to .eyebrow-3) and the subhead (.subhead),
 // colored by the theme group.
 const textStyleNames = new Set([
   "eyebrow-1",
   "eyebrow-2",
   "eyebrow-3",
-  "slogan",
+  "subhead",
 ]);
 
 const colorPrefix =

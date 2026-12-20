@@ -523,13 +523,26 @@ export const eyebrowColorRoles = [
 // Added in version 36.
 const version36ColorRoles = eyebrowColorRoles.map(({ key }) => key);
 
-// The slogan: a short line beneath a heading. Added in version 37.
-export const sloganColorRoles = [
-  { key: "sloganText", label: "Slogan text", group: "slogan" },
-  { key: "sloganBackground", label: "Slogan background", group: "slogan" },
-  { key: "sloganBorder", label: "Slogan border", group: "slogan" },
+// The subhead: a short line beneath a heading. Added in version 37 as the
+// slogan; version 38 renamed it.
+export const subheadColorRoles = [
+  { key: "subheadText", label: "Subhead text", group: "subhead" },
+  { key: "subheadBackground", label: "Subhead background", group: "subhead" },
+  { key: "subheadBorder", label: "Subhead border", group: "subhead" },
 ] as const;
-const version37ColorRoles = sloganColorRoles.map(({ key }) => key);
+const version37ColorRoles = subheadColorRoles.map(({ key }) => key);
+
+/** Renames the keys of a version 37 record from slogan to subhead. */
+function renameSloganKeys(
+  record: Record<string, unknown>,
+): Record<string, unknown> {
+  return Object.fromEntries(
+    Object.entries(record).map(([key, value]) => [
+      key.replace(/^slogan/, "subhead"),
+      value,
+    ]),
+  );
+}
 
 // Blockquotes, dividers, list bullets, and text selection.
 export const contentColorRoles = [
@@ -962,7 +975,7 @@ const detailFallbacks = {
   eyebrow1Text: "highlight",
   eyebrow2Text: "muted",
   eyebrow3Text: "text",
-  sloganText: "muted",
+  subheadText: "muted",
 } as const;
 const detailDefaults = {
   blockquoteBorder: "currentColor",
@@ -977,8 +990,8 @@ const detailDefaults = {
   eyebrow2Border: "transparent",
   eyebrow3Background: "transparent",
   eyebrow3Border: "transparent",
-  sloganBackground: "transparent",
-  sloganBorder: "transparent",
+  subheadBackground: "transparent",
+  subheadBorder: "transparent",
 } as const;
 const detailTokens = {
   subsection: "canvas-%-subsection",
@@ -1011,9 +1024,9 @@ const detailTokens = {
   eyebrow3Text: "ink-%-eyebrow-3",
   eyebrow3Background: "canvas-%-eyebrow-3",
   eyebrow3Border: "canvas-%-eyebrow-3-border",
-  sloganText: "ink-%-slogan",
-  sloganBackground: "canvas-%-slogan",
-  sloganBorder: "canvas-%-slogan-border",
+  subheadText: "ink-%-subhead",
+  subheadBackground: "canvas-%-subhead",
+  subheadBorder: "canvas-%-subhead-border",
 } as const;
 
 export const regionColorRoles = [
@@ -1030,7 +1043,7 @@ export const regionColorRoles = [
   { key: "muted", label: "Muted text", group: "ink" },
   { key: "highlight", label: "Highlight text", group: "ink" },
   ...eyebrowColorRoles,
-  ...sloganColorRoles,
+  ...subheadColorRoles,
   ...cardCanvasRoles,
   ...subsectionColorRoles,
   ...cardInkColorRoles,
@@ -1114,7 +1127,7 @@ export const roleGroups = [
   { key: "contrast", label: "Contrast band / page-wide" },
   { key: "canvas", label: "Canvas" },
   { key: "eyebrow", label: "Eyebrows / .eyebrow-1 to .eyebrow-3" },
-  { key: "slogan", label: "Slogan / .slogan" },
+  { key: "subhead", label: "Subhead / .subhead" },
   { key: "cards", label: "Cards & subsections" },
   ...cardTargets.map(({ key, label }) => ({
     key: `${key}Ink` as `${typeof key}Ink`,
@@ -1695,12 +1708,13 @@ export function parseThemeGroups(json: string): ThemeGroup[] {
       data.version !== 34 &&
       data.version !== 35 &&
       data.version !== 36 &&
-      data.version !== 37) ||
+      data.version !== 37 &&
+      data.version !== 38) ||
     !Array.isArray(data.groups) ||
     data.groups.length > 100
   ) {
     throw new Error(
-      "Expected a version 1 through 37 theme group file with up to 100 groups.",
+      "Expected a version 1 through 38 theme group file with up to 100 groups.",
     );
   }
   const ids = new Set<string>();
@@ -1759,7 +1773,13 @@ export function parseThemeGroups(json: string): ThemeGroup[] {
           throw new Error(`Missing colors for ${region} in "${name}".`);
         }
         // Version 28 renamed the accent colors (Accent 1-3, seven each).
-        const source = data.version < 28 ? renameAccentColors(saved) : saved;
+        // Version 38 renamed the slogan to the subhead.
+        const source =
+          data.version < 28
+            ? renameAccentColors(saved)
+            : data.version === 37
+              ? renameSloganKeys(saved)
+              : saved;
         const regionColors = {} as Colors;
         for (const { key: role } of regionColorRoles) {
           // Version 29 gave each card and the subsection their own text
@@ -1776,7 +1796,7 @@ export function parseThemeGroups(json: string): ThemeGroup[] {
                 : old;
             continue;
           }
-          // Version 37 added the slogan.
+          // Version 37 added the subhead (then the slogan).
           if (
             data.version < 37 &&
             version37ColorRoles.some((key) => key === role)
@@ -1957,7 +1977,11 @@ export function parseThemeGroups(json: string): ThemeGroup[] {
       const source = value.typography;
       if (!isRecord(source))
         throw new Error(`Missing typography in "${name}".`);
-      for (const [region, rules] of Object.entries(source)) {
+      for (const [region, savedRules] of Object.entries(source)) {
+        const rules =
+          data.version === 37 && isRecord(savedRules)
+            ? renameSloganKeys(savedRules)
+            : savedRules;
         if (
           !typographyRegions.some((key) => key === region) &&
           !parseCardTypographyKey(region)
@@ -2000,7 +2024,7 @@ export function parseThemeGroups(json: string): ThemeGroup[] {
 }
 
 export function serializeThemeGroups(groups: ThemeGroup[]): string {
-  return JSON.stringify({ version: 37, groups }, null, 2);
+  return JSON.stringify({ version: 38, groups }, null, 2);
 }
 
 /**

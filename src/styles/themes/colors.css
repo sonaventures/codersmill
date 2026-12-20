@@ -759,11 +759,11 @@
     --canvas-01-eyebrow-3-border,
     transparent
   );
-  /* The slogan (.slogan): a short line beneath a heading. Until chosen, it
+  /* The subhead (.subhead): a short line beneath a heading. Until chosen, it
      is the muted text, with no background or border. */
-  --color-ink-01-slogan: var(--ink-01-slogan, var(--ink-01-muted));
-  --color-canvas-01-slogan: var(--canvas-01-slogan, transparent);
-  --color-canvas-01-slogan-border: var(--canvas-01-slogan-border, transparent);
+  --color-ink-01-subhead: var(--ink-01-subhead, var(--ink-01-muted));
+  --color-canvas-01-subhead: var(--canvas-01-subhead, transparent);
+  --color-canvas-01-subhead-border: var(--canvas-01-subhead-border, transparent);
   --color-canvas-01-divider: var(--canvas-01-divider, var(--canvas-01-border));
 
   --color-ink-01-h1: var(--ink-01-h1);

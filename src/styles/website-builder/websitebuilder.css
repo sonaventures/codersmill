@@ -393,11 +393,11 @@
   background: var(--sample-eyebrow3Background);
   box-shadow: inset 0 0 0 1px var(--sample-eyebrow3Border);
 }
-/* The slogan (.slogan) beneath the H1. */
-.selector-shell .sample-page .sample-slogan {
-  color: var(--sample-sloganText);
-  background: var(--sample-sloganBackground);
-  box-shadow: inset 0 0 0 1px var(--sample-sloganBorder);
+/* The subhead (.subhead) beneath the H1. */
+.selector-shell .sample-page .sample-subhead {
+  color: var(--sample-subheadText);
+  background: var(--sample-subheadBackground);
+  box-shadow: inset 0 0 0 1px var(--sample-subheadBorder);
   @apply mb-4 w-fit text-base;
 }
 .selector-shell .sample-contrast {

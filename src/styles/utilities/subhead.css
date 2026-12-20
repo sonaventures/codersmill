@@ -1,0 +1,15 @@
+/*
+ * The subhead: a short line beneath a heading. Each area's colors come from
+ * the Theme Builder (text, background, and border), and so does its font
+ * (the Subhead typography element). The border is an inset ring, so a
+ * transparent one takes no room; add padding and rounded corners on the
+ * element if it has a background or border. The variables are read here, not
+ * through the --color-* tokens, so each area class's own values apply.
+ */
+@layer components {
+  .subhead {
+    color: var(--ink-01-subhead, var(--ink-01-muted));
+    background-color: var(--canvas-01-subhead, transparent);
+    box-shadow: inset 0 0 0 1px var(--canvas-01-subhead-border, transparent);
+  }
+}

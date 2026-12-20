@@ -74,7 +74,7 @@ are Accent 2 beside an Accent 3 link; and each has a field and two icons (SVG
 icon 1 and 2). Click any of them to edit its colors.
 
 Groups are kept in the browser and in the project's `theme-groups.json`, and
-can be exported and imported as JSON (format version 37; older files still
+can be exported and imported as JSON (format version 38; older files still
 load, with their accent colors moved to the new names and their card text
 color given to every card).
 
@@ -96,7 +96,7 @@ The **Accent 1–3** elements set the font of the accent buttons (the
 background class of the Accent presets, `bg-accent-01-01` and so on), so an
 accent link keeps the accent's font rather than the link's. **Menu header**
 sets a site menu's top-level items (the `menu-header` class); **Eyebrow 1–3**
-the `eyebrow-1` to `eyebrow-3` classes; **Slogan** the `slogan` class, for a
+the `eyebrow-1` to `eyebrow-3` classes; **Subhead** the `subhead` class, for a
 short line beneath a heading; **Input label** and **Input text** the
 form fields' `label` and the text typed into `input`, `textarea`, and
 `select`.

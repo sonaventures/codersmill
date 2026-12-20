@@ -308,7 +308,7 @@ test("a component previews in its page's theme, or the one picked", () => {
   assert.equal(previewGroupClass({ path: "a/x.astro" }), "");
 });
 
-test("slogan is a style and a theme class", () => {
-  assert.ok(isThemeClass("slogan"));
-  assert.equal(themeClassesOf("mb-4 slogan").preset, "slogan");
+test("subhead is a style and a theme class", () => {
+  assert.ok(isThemeClass("subhead"));
+  assert.equal(themeClassesOf("mb-4 subhead").preset, "subhead");
 });
