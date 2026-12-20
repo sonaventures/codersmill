@@ -28,6 +28,13 @@ focus border, Accent 2 and 3 use Accent 1's
 border and shadow, Accent 2 takes the area's background and text, and Accent
 3 is a text link in the area's focus color.
 
+To change a card's background in the page, hero, or a section, click an empty
+part of the card in the preview, or choose the area and use **Cards &
+subsections**. Its border and shadow are beside it. The variables name the
+area and the card, e.g. `--canvas-hero-card-01`. Left on **Theme default**, a
+card takes its area's background. On the site, the color shows on containers
+with a Card 01–03 or Subsection style from Component Styling.
+
 Each card (Card 01–03) and the subsection in the page, hero, and section
 areas also styles its own content: paragraph text, H2, H3, strong, em, pre,
 muted, highlight, quote, and inline code colors, and inline code and code block backgrounds (`--ink-03-card-02-h2` is Card 02's H2 in

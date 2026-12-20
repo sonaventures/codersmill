@@ -510,13 +510,25 @@ const version35ColorRoles = [
 // text color, and a background and border so it can be a pill or badge.
 export const eyebrowColorRoles = [
   { key: "eyebrow1Text", label: "Eyebrow 1 text", group: "eyebrow" },
-  { key: "eyebrow1Background", label: "Eyebrow 1 background", group: "eyebrow" },
+  {
+    key: "eyebrow1Background",
+    label: "Eyebrow 1 background",
+    group: "eyebrow",
+  },
   { key: "eyebrow1Border", label: "Eyebrow 1 border", group: "eyebrow" },
   { key: "eyebrow2Text", label: "Eyebrow 2 text", group: "eyebrow" },
-  { key: "eyebrow2Background", label: "Eyebrow 2 background", group: "eyebrow" },
+  {
+    key: "eyebrow2Background",
+    label: "Eyebrow 2 background",
+    group: "eyebrow",
+  },
   { key: "eyebrow2Border", label: "Eyebrow 2 border", group: "eyebrow" },
   { key: "eyebrow3Text", label: "Eyebrow 3 text", group: "eyebrow" },
-  { key: "eyebrow3Background", label: "Eyebrow 3 background", group: "eyebrow" },
+  {
+    key: "eyebrow3Background",
+    label: "Eyebrow 3 background",
+    group: "eyebrow",
+  },
   { key: "eyebrow3Border", label: "Eyebrow 3 border", group: "eyebrow" },
 ] as const;
 
@@ -1458,7 +1470,10 @@ export function semanticToken(region: Region, role: ColorRole): string | null {
       ? `${cardInk.part.family}-${suffix}-${cardInk.target.token}${cardInk.part.suffix}`
       : null;
   const card = cardCanvasRoles.find(({ key }) => key === role);
-  if (card && (region === "page" || region.startsWith("section"))) {
+  if (
+    card &&
+    (region === "page" || region === "hero" || region.startsWith("section"))
+  ) {
     return `canvas-${suffix}-card-${card.card}${card.part === "background" ? "" : `-${card.part}`}`;
   }
   if (role in detailTokens)

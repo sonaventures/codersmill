@@ -43,6 +43,20 @@ test("class names come from the theme group name", () => {
   assert.ok(!isGroupClassName("coastal-calm-hero"));
 });
 
+test("the hero has its own card backgrounds", () => {
+  const saved = group();
+  saved.themes.light.page.card02 = "#111111";
+  saved.themes.light.hero.card = "#abcdef";
+  const hero = ruleFor(
+    generateGroupCss(saved),
+    ':root:not([data-theme="dark"]) .sg-coastal-calm-hero',
+  );
+  assert.match(hero, /--canvas-hero-card-01: #abcdef;/);
+  assert.match(hero, /--canvas-01-card-01: #abcdef;/);
+  // Left on the theme default, it does not take the page's card color.
+  assert.match(hero, /--canvas-01-card-02: var\(--canvas-hero-card-02\);/);
+});
+
 test("each area maps its colors onto its own and the shared section 01 variables", () => {
   const saved = group();
   saved.themes.light.hero.background = "var(--color-sky-900)";

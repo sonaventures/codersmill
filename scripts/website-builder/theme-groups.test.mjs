@@ -356,6 +356,11 @@ test("semantic tokens map page, header, hero, footer, and numbered sections", ()
   assert.equal(semanticToken("hero", "background"), "canvas-hero");
   assert.equal(semanticToken("hero", "accent1"), "accent-hero-01");
   assert.equal(semanticToken("hero", "h1"), "ink-hero-h1");
+  assert.equal(semanticToken("hero", "card"), "canvas-hero-card-01");
+  assert.equal(
+    defaultColorReference("hero", "card02Border"),
+    "var(--canvas-hero-card-02-border,var(--canvas-hero-border))",
+  );
   assert.equal(defaultColorReference("hero", "text"), "var(--ink-hero)");
 });
 

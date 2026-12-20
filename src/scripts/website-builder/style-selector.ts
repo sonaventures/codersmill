@@ -671,12 +671,12 @@ if (root) {
     if (target.matches("h3")) return "h3";
     if (target.matches("h4")) return "h4";
     if (target.matches("p, .sample-code")) return "text";
-    if (target.matches(".sample-subsection")) return "subsectionBorder";
+    if (target.matches(".sample-subsection")) return "subsection";
 
     if (target.matches(".sample-card")) {
       const role = cardCanvasRoles.find(
         ({ card: number, part }) =>
-          number === target.dataset.sampleCard && part === "border",
+          number === target.dataset.sampleCard && part === "background",
       );
       if (!role)
         throw new Error("Unable to identify the selected sample card.");
