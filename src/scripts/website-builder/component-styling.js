@@ -8,6 +8,7 @@ import {
   findStyleableElements,
   markerOf,
   parseClassList,
+  previewGroupClass,
   stylePresets,
   themeClassesOf,
 } from "../../data/website-builder/component-styling.js";
@@ -43,7 +44,8 @@ const tabs = [...root.querySelectorAll("[data-tab]")];
 const pageSelect = get("#styling-page");
 const pageLink = get("#styling-page-link");
 const componentSelect = get("#styling-component");
-const groupSelect = get("#styling-group");
+const themeSelect = get("#styling-theme");
+const areaSelect = get("#styling-area");
 const modeSelect = get("#styling-mode");
 const note = get("#styling-component-note");
 const kindSelect = get("#styling-kind");
@@ -68,9 +70,13 @@ let groupClasses = parseGroupClasses(groupsCssFallback);
 // here. Without this, Vite reloads every open builder tab when it changes.
 if (import.meta.hot)
   import.meta.hot.accept("../../styles/themes/groups.css?raw", (module) => {
-    if (module) groupClasses = parseGroupClasses(module.default);
+    if (!module) return;
+    groupClasses = parseGroupClasses(module.default);
+    renderGroups(areaSelect.value);
+    applyPreviewGroup();
   });
 let current = null; // { component, option, source, elements }
+let chosenTheme = null; // the theme picked by hand; null follows the page
 let pending = new Map(); // element index -> theme classes
 let selected = null; // the selected element's index
 let rendered = new Map(); // element index -> its elements in the preview
@@ -285,28 +291,37 @@ function renderPages() {
   renderPageLink();
 }
 
-function renderGroups(preferred = "") {
-  const options = [new Option("No theme group (site defaults)", "")];
-  for (const groupName of new Set(groupClasses.map((item) => item.groupName))) {
-    const optgroup = document.createElement("optgroup");
-    optgroup.label = groupName;
-    for (const item of groupClasses.filter(
-      (entry) => entry.groupName === groupName,
-    ))
-      optgroup.append(
-        new Option(`${item.areaLabel} (${item.className})`, item.className),
-      );
-    options.push(optgroup);
-  }
-  groupSelect.replaceChildren(...options);
-  if (
-    preferred &&
-    !groupClasses.some(({ className }) => className === preferred)
-  )
-    groupSelect.append(
-      new Option(`${preferred} (not in groups.css)`, preferred),
+// The theme and area the preview shows, as a class from groups.css. A class
+// that groups.css doesn't have (a deleted group) is listed as missing.
+function renderGroups(className = "") {
+  const selectedClass = groupClasses.find(
+    (item) => item.className === className,
+  );
+  const names = new Map(
+    groupClasses.map(({ group, groupName }) => [group, groupName]),
+  );
+  themeSelect.replaceChildren(
+    new Option("No theme (site defaults)", ""),
+    ...[...names].map(([group, name]) => new Option(name, group)),
+  );
+  if (selectedClass) {
+    themeSelect.value = selectedClass.group;
+    areaSelect.replaceChildren(
+      ...groupClasses
+        .filter(({ group }) => group === selectedClass.group)
+        .map((item) => new Option(item.areaLabel, item.className)),
     );
-  groupSelect.value = preferred;
+  } else {
+    if (className) {
+      const missing = new Option(`${className} (not in groups.css)`, className);
+      missing.disabled = true;
+      themeSelect.append(missing);
+    }
+    themeSelect.value = className;
+    areaSelect.replaceChildren(new Option("–", className));
+  }
+  areaSelect.value = className;
+  areaSelect.disabled = !selectedClass;
 }
 
 // Components on the chosen page first (with their theme group), then all.
@@ -352,7 +367,9 @@ pageSelect.addEventListener("change", () => {
     return;
   }
   shownPage = pageSelect.value;
+  chosenTheme = null;
   closeComponent();
+  renderGroups();
   renderComponentOptions();
   renderPageLink();
 });
@@ -369,13 +386,12 @@ componentSelect.addEventListener("change", () => {
   }
   const page = selectedPage();
   let path = value.slice("path:".length);
-  let groupClass = "";
+  let styleClass = "";
   if (value.startsWith("page:")) {
     const item = page.page.items[Number(value.slice("page:".length))];
     path = item.path;
-    groupClass = item.styleClass ?? "";
+    styleClass = item.styleClass ?? "";
   }
-  if (!groupClass && page) groupClass = page.page.pageClass;
   const component = components.find((item) => item.path === path);
   if (!component) {
     report(
@@ -385,7 +401,7 @@ componentSelect.addEventListener("change", () => {
     );
     return;
   }
-  loadComponent(component, value, groupClass);
+  loadComponent(component, value, styleClass);
 });
 
 function closeComponent() {
@@ -400,17 +416,33 @@ function closeComponent() {
   renderSelected();
 }
 
-function loadComponent(component, option, groupClass) {
+// The open component's preview class, in the given theme. The chosen page
+// comes first, so its theme wins over other pages'.
+function previewClassFor(theme) {
+  const page = selectedPage();
+  return previewGroupClass({
+    path: current.component.path,
+    styleClass: current.styleClass,
+    pages: [page, ...pages.filter((item) => item !== page)]
+      .filter(Boolean)
+      .map((item) => item.page),
+    groupClasses,
+    theme,
+  });
+}
+
+function loadComponent(component, option, styleClass) {
   current = {
     component,
     option,
+    styleClass,
     source: component.source,
     elements: findStyleableElements(component.source),
   };
   pending = new Map();
   selected = null;
   rendered = new Map();
-  renderGroups(groupClass);
+  renderGroups(previewClassFor(chosenTheme));
   const usedOn = pages.filter(({ page }) =>
     page.items.some(({ path }) => path === component.path),
   );
@@ -526,7 +558,7 @@ function applyPreviewGroup() {
   if (!doc || !current) return;
   const page = doc.querySelector("[data-styling-page]");
   const section = doc.querySelector("[data-styling-section]");
-  const className = groupSelect.value;
+  const className = areaSelect.value;
   const group = groupClasses.find((item) => item.className === className);
   const slot = section?.dataset.stylingSlot;
   if (page) page.className = group ? `sg-${group.group}-page` : "";
@@ -834,7 +866,25 @@ function renderPending() {
 
 kindSelect.addEventListener("change", renderElements);
 styledOnly.addEventListener("change", renderElements);
-groupSelect.addEventListener("change", applyPreviewGroup);
+themeSelect.addEventListener("change", () => {
+  chosenTheme = themeSelect.value;
+  // Keep the area when the new theme has it.
+  const area = groupClasses.find(
+    ({ className }) => className === areaSelect.value,
+  )?.area;
+  const sameArea = groupClasses.find(
+    (item) => item.group === chosenTheme && item.area === area,
+  );
+  renderGroups(
+    sameArea?.className ??
+      (current
+        ? previewClassFor(chosenTheme)
+        : (groupClasses.find(({ group }) => group === chosenTheme)?.className ??
+          "")),
+  );
+  applyPreviewGroup();
+});
+areaSelect.addEventListener("change", applyPreviewGroup);
 modeSelect.addEventListener("change", () => {
   if (modeSelect.value) applyPreviewGroup();
   // "Builder setting": reload so the preview reads the saved mode again.

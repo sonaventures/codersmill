@@ -21,6 +21,8 @@ const previewIds = JSON.stringify(stylingPreviews.map(({ id }) => id));
           (a button, a heading, a card) to give it theme classes in the floating
           palette. The classes use the shared <code>01</code> tokens, so they
           take their colors from the theme group class the component sits in.
+          The component opens in the theme its page uses; switch the theme,
+          area, and mode at the top of the palette.
         </p>
         <p>
           Saving rewrites the component file in <code>src/components</code>, so
@@ -83,6 +85,26 @@ const previewIds = JSON.stringify(stylingPreviews.map(({ id }) => id));
       </div>
 
       <div id="styling-palette-content" class="styling-palette-content">
+        <div class="styling-theme" role="group" aria-label="Preview theme">
+          <label>
+            Theme
+            <select id="styling-theme" class="styling-input"></select>
+          </label>
+          <label>
+            Area
+            <select id="styling-area" class="styling-input"></select>
+          </label>
+          <label>
+            Mode
+            <select id="styling-mode" class="styling-input">
+              <option value="">Builder setting</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
+          <p>For the preview only; saving doesn't store it.</p>
+        </div>
+
         <div class="styling-tabs" role="tablist" aria-label="Palette sections">
           <button
             type="button"
@@ -187,22 +209,6 @@ const previewIds = JSON.stringify(stylingPreviews.map(({ id }) => id));
             Component
             <select id="styling-component" class="styling-input"></select>
           </label>
-          <label class="grid gap-1 text-sm font-semibold">
-            Theme group
-            <select id="styling-group" class="styling-input"></select>
-          </label>
-          <label class="grid gap-1 text-sm font-semibold">
-            Mode
-            <select id="styling-mode" class="styling-input">
-              <option value="">Builder setting</option>
-              <option value="light">Light</option>
-              <option value="dark">Dark</option>
-            </select>
-          </label>
-          <p class="text-sm">
-            The theme group defaults to the class the component has on the page.
-            It and the mode only change the preview, not the file.
-          </p>
           <p id="styling-component-note" class="text-sm" hidden></p>
         </div>
 
@@ -312,10 +318,27 @@ const previewIds = JSON.stringify(stylingPreviews.map(({ id }) => id));
   .styling-palette-content {
     display: grid;
     min-height: 0;
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
   }
   .styling-palette-content[hidden] {
     display: none;
+  }
+  .styling-theme {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.25rem 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--builder-border);
+    font-size: 0.875rem;
+  }
+  .styling-theme label {
+    display: grid;
+    gap: 0.25rem;
+    font-weight: 600;
+  }
+  .styling-theme p {
+    grid-column: 1 / -1;
+    font-size: 0.75rem;
   }
   .styling-tabs {
     display: flex;

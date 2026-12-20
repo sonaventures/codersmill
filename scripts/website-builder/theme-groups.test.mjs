@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { generateGroupCss } from "../../src/data/website-builder/group-classes.ts";
 import {
   accentColorRoles,
   cardAccentColorRoles,
@@ -55,6 +56,9 @@ function legacyJson(version, groups) {
             if (now in colors) colors[before] = colors[now];
           for (const { key } of accentColorRoles) delete colors[key];
         }
+        if (version < 37)
+          for (const key of Object.keys(colors))
+            if (key.startsWith("slogan")) delete colors[key];
         if (version < 36)
           for (const key of Object.keys(colors))
             if (key.startsWith("eyebrow")) delete colors[key];
@@ -156,7 +160,7 @@ test("transparent selections and Tailwind colors round-trip in both themes", () 
   saved.themes.dark.section3.card03Border = "transparent";
   saved.themes.dark.page.background = "var(--color-sky-500)";
   const json = serializeThemeGroups([saved]);
-  assert.equal(JSON.parse(json).version, 36);
+  assert.equal(JSON.parse(json).version, 37);
   assert.deepEqual(parseThemeGroups(json), [saved]);
 
   const old = group();
@@ -181,7 +185,7 @@ test("imports reject incomplete palettes and unsafe CSS values", () => {
 });
 
 test("imports reject invalid envelopes, duplicate groups, and oversized lists", () => {
-  for (const json of ["null", "[]", "{", '{"version":37,"groups":[]}']) {
+  for (const json of ["null", "[]", "{", '{"version":38,"groups":[]}']) {
     assert.throws(() => parseThemeGroups(json));
   }
   assert.throws(
@@ -239,7 +243,7 @@ test("legacy hex groups migrate without losing colors in either theme", () => {
   assert.equal(restored.themes.light.hero.background, "theme");
   assert.equal(restored.themes.light.section1.card02, "#abcdef");
   assert.equal(restored.themes.light.section1.card03Border, "theme");
-  assert.equal(JSON.parse(serializeThemeGroups([restored])).version, 36);
+  assert.equal(JSON.parse(serializeThemeGroups([restored])).version, 37);
 });
 
 test("brand assignments are page-wide and round-trip independently by theme", () => {
@@ -845,7 +849,7 @@ test("project theme groups merge into a browser's groups without duplicates", ()
 
 test("theme-groups.json gains, replaces, and loses groups", () => {
   const first = upsertThemeGroupJson("", group());
-  assert.equal(JSON.parse(first).version, 36);
+  assert.equal(JSON.parse(first).version, 37);
   const changed = group();
   changed.themes.light.hero.background = "#123456";
   const second = upsertThemeGroupJson(
@@ -1348,4 +1352,30 @@ test("each area has three eyebrow styles that fall back to its text colors", () 
   const edited = group();
   edited.themes.dark.section2.eyebrow3Background = "var(--color-amber-500)";
   assert.deepEqual(parseThemeGroups(serializeThemeGroups([edited])), [edited]);
+});
+
+test("each area has a slogan style that falls back to its muted text", () => {
+  assert.equal(semanticToken("hero", "sloganText"), "ink-hero-slogan");
+  assert.equal(
+    semanticToken("section3", "sloganBorder"),
+    "canvas-03-slogan-border",
+  );
+  assert.equal(semanticToken("header", "sloganText"), null);
+  assert.equal(
+    defaultColorReference("section1", "sloganText"),
+    `var(--ink-01-slogan,${defaultColorReference("section1", "muted")})`,
+  );
+  // Groups saved before version 37 start on the theme default.
+  const older = group();
+  older.themes.light.hero.sloganText = "#123456";
+  const [restored] = parseThemeGroups(legacyJson(36, [older]));
+  assert.equal(restored.themes.light.hero.sloganText, "theme");
+  // Its colors and typography are saved with the group and written as CSS.
+  const edited = group();
+  edited.themes.light.hero.sloganText = "#123456";
+  edited.typography = { hero: { slogan: { "font-size": "1.5rem" } } };
+  assert.deepEqual(parseThemeGroups(serializeThemeGroups([edited])), [edited]);
+  const css = generateGroupCss(edited);
+  assert.match(css, /--ink-01-slogan: #123456;/);
+  assert.match(css, /-hero \.slogan \{\s*font-size: 1\.5rem;/);
 });

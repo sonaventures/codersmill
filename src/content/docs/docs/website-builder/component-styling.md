@@ -12,6 +12,13 @@ carry marker classes that say what each element is (see below); each element
 shows its marker and a suggested style, and applying a style replaces the
 marker.
 
+The component opens in the theme its page uses, so the preview looks like the
+site. Without a page, it takes the theme of the first page that has it.
+**Theme**, **Area**, and **Mode** at the top of the palette switch the preview
+to another theme group, area (hero or section), or light and dark. A theme you
+pick stays while you open other components, until you choose another page.
+These only change the preview, not the component file.
+
 Inside a card or subsection, the style list starts with that card's own
 styles, e.g. **Card 01 accent 1 button** or **Card 01 H3 heading color**. They
 take the colors set for the card in the Theme Builder (**Cards &

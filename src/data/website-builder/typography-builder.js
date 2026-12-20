@@ -18,6 +18,15 @@ export const typographyEyebrows = [
   { key: "eyebrow2", label: "Eyebrow 2", selector: ".eyebrow-2" },
   { key: "eyebrow3", label: "Eyebrow 3", selector: ".eyebrow-3" },
 ];
+/**
+ * The slogan: a short line beneath a heading, marked with the slogan class.
+ * Its rules outrank the tag rules (p, span, ...) in the same area.
+ */
+export const typographySlogan = {
+  key: "slogan",
+  label: "Slogan",
+  selector: ".slogan",
+};
 /** Form fields: their labels, and the text typed into inputs, textareas, and selects. */
 export const typographyFields = [
   { key: "label", label: "Input label", selector: "label" },
@@ -40,6 +49,7 @@ export const typographyMenuHeader = {
 const namedElements = [
   typographyMenuHeader,
   ...typographyEyebrows,
+  typographySlogan,
   ...typographyAccents,
   ...typographyFields,
 ];
@@ -61,13 +71,15 @@ export const typographyElements = [
   "a",
   typographyMenuHeader.key,
   ...typographyEyebrows.map(({ key }) => key),
+  typographySlogan.key,
   ...typographyFields.map(({ key }) => key),
   ...typographyAccents.map(({ key }) => key),
 ];
 
 /**
  * The CSS selector for a typography element: its tag, a form field's
- * selector, or the menu header's, an eyebrow's, or an accent's class.
+ * selector, or the menu header's, an eyebrow's, the slogan's, or an accent's
+ * class.
  */
 export function typographySelector(element) {
   return namedElements.find(({ key }) => key === element)?.selector ?? element;

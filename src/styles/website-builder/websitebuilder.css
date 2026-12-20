@@ -393,6 +393,13 @@
   background: var(--sample-eyebrow3Background);
   box-shadow: inset 0 0 0 1px var(--sample-eyebrow3Border);
 }
+/* The slogan (.slogan) beneath the H1. */
+.selector-shell .sample-page .sample-slogan {
+  color: var(--sample-sloganText);
+  background: var(--sample-sloganBackground);
+  box-shadow: inset 0 0 0 1px var(--sample-sloganBorder);
+  @apply mb-4 w-fit text-base;
+}
 .selector-shell .sample-contrast {
   background: var(--canvas-contrast);
   color: var(--ink-contrast);

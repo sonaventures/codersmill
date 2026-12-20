@@ -7,6 +7,7 @@ import {
   findStyleableElements,
   isThemeClass,
   parseClassList,
+  previewGroupClass,
   stylePresets,
   themeClassesOf,
 } from "../../src/data/website-builder/component-styling.js";
@@ -236,9 +237,8 @@ test("a submit input marked cta-button suggests the CTA 01 style", () => {
 });
 
 test("elements know the card they sit in, and its styles are named after it", async () => {
-  const { cardOf, cardStylePresets } = await import(
-    "../../src/data/website-builder/component-styling.js"
-  );
+  const { cardOf, cardStylePresets } =
+    await import("../../src/data/website-builder/component-styling.js");
   const source = `<section>
   <div class="p-4 bg-canvas-01-card-02">
     <img src="/a.png"><br>
@@ -270,4 +270,45 @@ test("elements know the card they sit in, and its styles are named after it", as
   assert.equal(accent.label, "Card 02 accent 1 button");
   assert.match(accent.classes, /bg-accent-01-01 /);
   assert.ok(!presets.some(({ key }) => key === "accent-03"));
+});
+
+test("a component previews in its page's theme, or the one picked", () => {
+  const groupClasses = ["fp", "site"].flatMap((group) =>
+    ["page", "hero", "section-1", "section-2"].map((area) => ({
+      className: `sg-${group}-${area}`,
+      group,
+      area,
+    })),
+  );
+  const pages = [
+    {
+      pageClass: "sg-site-page",
+      items: [
+        { path: "a/cta.astro", styleClass: "sg-site-section-2" },
+        { path: "a/plain.astro" },
+      ],
+    },
+  ];
+  const preview = (path, options) =>
+    previewGroupClass({ path, pages, groupClasses, ...options });
+  assert.equal(preview("a/cta.astro"), "sg-site-section-2");
+  assert.equal(
+    preview("a/cta.astro", { styleClass: "sg-fp-hero" }),
+    "sg-fp-hero",
+  );
+  assert.equal(preview("a/plain.astro"), "sg-site-page");
+  // Not on a page: the first page's theme, in the area its name suggests.
+  assert.equal(preview("a/hero-1.astro"), "sg-site-hero");
+  assert.equal(preview("a/other.astro"), "sg-site-section-1");
+  assert.equal(preview("a/header_1.astro"), "");
+  // A picked theme keeps the area; "" is no theme.
+  assert.equal(preview("a/cta.astro", { theme: "fp" }), "sg-fp-section-2");
+  assert.equal(preview("a/cta.astro", { theme: "" }), "");
+  assert.equal(preview("a/x.astro", { pages: [] }), "sg-fp-section-1");
+  assert.equal(previewGroupClass({ path: "a/x.astro" }), "");
+});
+
+test("slogan is a style and a theme class", () => {
+  assert.ok(isThemeClass("slogan"));
+  assert.equal(themeClassesOf("mb-4 slogan").preset, "slogan");
 });

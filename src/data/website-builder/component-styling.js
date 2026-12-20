@@ -211,6 +211,12 @@ export const stylePresets = [
     classes: "eyebrow-3",
   },
   {
+    key: "slogan",
+    label: "Slogan",
+    group: "text",
+    classes: "slogan",
+  },
+  {
     key: "label",
     label: "Label text",
     group: "text",
@@ -389,8 +395,14 @@ const svgTypeNames = new Set([
   "button-svg",
   "anchor-svg",
 ]);
-// The eyebrow styles (.eyebrow-1 to .eyebrow-3), colored by the theme group.
-const eyebrowNames = new Set(["eyebrow-1", "eyebrow-2", "eyebrow-3"]);
+// The eyebrow styles (.eyebrow-1 to .eyebrow-3) and the slogan (.slogan),
+// colored by the theme group.
+const textStyleNames = new Set([
+  "eyebrow-1",
+  "eyebrow-2",
+  "eyebrow-3",
+  "slogan",
+]);
 
 const colorPrefix =
   "(?:bg|text|border(?:-[xytblrse])?|divide|ring-offset|inset-ring|ring|shadow|outline|fill|stroke|from|via|to|placeholder|decoration|accent|caret)";
@@ -417,7 +429,7 @@ export function isThemeClass(className) {
     themeRadiusPattern.test(base) ||
     markerNames.has(className) ||
     svgTypeNames.has(className) ||
-    eyebrowNames.has(className) ||
+    textStyleNames.has(className) ||
     base === "inset-ring" ||
     base === "btn-filled" ||
     base === "btn-outline"
@@ -652,6 +664,47 @@ export function findStyleableElements(source) {
     });
   }
   return elements;
+}
+
+/**
+ * The theme group class to preview a component in. The component's place on a
+ * page decides it: the chosen page item's class, else the first page that
+ * uses the component. A component on no page gets the area its name suggests,
+ * in the theme of the first page. Headers and footers are styled sitewide, so
+ * they get none. `theme` (a group's slug, or "" for no theme) is the theme
+ * the user picked, which replaces the page's.
+ */
+export function previewGroupClass({
+  path,
+  styleClass = "",
+  pages = [],
+  groupClasses = [],
+  theme = null,
+}) {
+  // Without a class of its own, a component shows in its page's colors.
+  const onPage = pages.find((page) =>
+    page.items.some((item) => item.path === path),
+  );
+  const placed =
+    styleClass ||
+    onPage?.items.find((item) => item.path === path && item.styleClass)
+      ?.styleClass ||
+    onPage?.pageClass ||
+    "";
+  if (theme === "") return "";
+  if (!placed && /(^|[/_])(header|footer)([/_.]|$)/.test(path)) return "";
+  if (placed && theme === null) return placed;
+  const find = (className) =>
+    groupClasses.find((item) => item.className === className);
+  const pageGroup = pages
+    .map((page) => find(page.pageClass)?.group)
+    .find(Boolean);
+  const group = theme ?? pageGroup ?? groupClasses[0]?.group;
+  const area = find(placed)?.area ?? (/hero/.test(path) ? "hero" : "section-1");
+  const inGroup = groupClasses.filter((item) => item.group === group);
+  return (
+    (inGroup.find((item) => item.area === area) ?? inGroup[0])?.className ?? ""
+  );
 }
 
 /**

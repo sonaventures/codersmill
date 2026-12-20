@@ -523,6 +523,14 @@ export const eyebrowColorRoles = [
 // Added in version 36.
 const version36ColorRoles = eyebrowColorRoles.map(({ key }) => key);
 
+// The slogan: a short line beneath a heading. Added in version 37.
+export const sloganColorRoles = [
+  { key: "sloganText", label: "Slogan text", group: "slogan" },
+  { key: "sloganBackground", label: "Slogan background", group: "slogan" },
+  { key: "sloganBorder", label: "Slogan border", group: "slogan" },
+] as const;
+const version37ColorRoles = sloganColorRoles.map(({ key }) => key);
+
 // Blockquotes, dividers, list bullets, and text selection.
 export const contentColorRoles = [
   { key: "blockquote", label: "Quote text", group: "content" },
@@ -954,6 +962,7 @@ const detailFallbacks = {
   eyebrow1Text: "highlight",
   eyebrow2Text: "muted",
   eyebrow3Text: "text",
+  sloganText: "muted",
 } as const;
 const detailDefaults = {
   blockquoteBorder: "currentColor",
@@ -968,6 +977,8 @@ const detailDefaults = {
   eyebrow2Border: "transparent",
   eyebrow3Background: "transparent",
   eyebrow3Border: "transparent",
+  sloganBackground: "transparent",
+  sloganBorder: "transparent",
 } as const;
 const detailTokens = {
   subsection: "canvas-%-subsection",
@@ -1000,6 +1011,9 @@ const detailTokens = {
   eyebrow3Text: "ink-%-eyebrow-3",
   eyebrow3Background: "canvas-%-eyebrow-3",
   eyebrow3Border: "canvas-%-eyebrow-3-border",
+  sloganText: "ink-%-slogan",
+  sloganBackground: "canvas-%-slogan",
+  sloganBorder: "canvas-%-slogan-border",
 } as const;
 
 export const regionColorRoles = [
@@ -1016,6 +1030,7 @@ export const regionColorRoles = [
   { key: "muted", label: "Muted text", group: "ink" },
   { key: "highlight", label: "Highlight text", group: "ink" },
   ...eyebrowColorRoles,
+  ...sloganColorRoles,
   ...cardCanvasRoles,
   ...subsectionColorRoles,
   ...cardInkColorRoles,
@@ -1099,6 +1114,7 @@ export const roleGroups = [
   { key: "contrast", label: "Contrast band / page-wide" },
   { key: "canvas", label: "Canvas" },
   { key: "eyebrow", label: "Eyebrows / .eyebrow-1 to .eyebrow-3" },
+  { key: "slogan", label: "Slogan / .slogan" },
   { key: "cards", label: "Cards & subsections" },
   ...cardTargets.map(({ key, label }) => ({
     key: `${key}Ink` as `${typeof key}Ink`,
@@ -1678,12 +1694,13 @@ export function parseThemeGroups(json: string): ThemeGroup[] {
       data.version !== 33 &&
       data.version !== 34 &&
       data.version !== 35 &&
-      data.version !== 36) ||
+      data.version !== 36 &&
+      data.version !== 37) ||
     !Array.isArray(data.groups) ||
     data.groups.length > 100
   ) {
     throw new Error(
-      "Expected a version 1 through 36 theme group file with up to 100 groups.",
+      "Expected a version 1 through 37 theme group file with up to 100 groups.",
     );
   }
   const ids = new Set<string>();
@@ -1757,6 +1774,14 @@ export function parseThemeGroups(json: string): ThemeGroup[] {
               : old.startsWith("#")
                 ? old.toLowerCase()
                 : old;
+            continue;
+          }
+          // Version 37 added the slogan.
+          if (
+            data.version < 37 &&
+            version37ColorRoles.some((key) => key === role)
+          ) {
+            regionColors[role] = "theme";
             continue;
           }
           // Version 36 added the three eyebrow styles.
@@ -1975,7 +2000,7 @@ export function parseThemeGroups(json: string): ThemeGroup[] {
 }
 
 export function serializeThemeGroups(groups: ThemeGroup[]): string {
-  return JSON.stringify({ version: 36, groups }, null, 2);
+  return JSON.stringify({ version: 37, groups }, null, 2);
 }
 
 /**

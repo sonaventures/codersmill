@@ -986,10 +986,14 @@ if (root) {
   // the page class wraps only what is between the header and footer. The
   // other areas' rules come later and are more specific, so they win, as in
   // groups.css.
-  // The preview's menu headers and accent buttons, for the Menu header and
-  // Accent 1-3 typography elements.
+  // The preview's menu headers, eyebrows, slogans, and accent buttons, for the
+  // Menu header, Eyebrow 1-3, Slogan, and Accent 1-3 typography elements.
   const sampleAccents: Record<string, string> = {
     menuHeader: ".sample-navigation summary, .sample-footer-menu a",
+    eyebrow1: ".sample-eyebrow-1",
+    eyebrow2: ".sample-eyebrow-2",
+    eyebrow3: ".sample-eyebrow-3",
+    slogan: ".sample-slogan",
     accent1: ".sample-primary",
     accent2: ".sample-secondary",
     accent3: ".sample-action-link",
@@ -1178,7 +1182,7 @@ if (root) {
       target.nextElementSibling instanceof HTMLElement
         ? target.nextElementSibling
         : target;
-    // A menu header or accent button picks its element, before its tag
+    // A menu header, eyebrow, slogan, or accent button picks its element, before its tag
     // (Accent 3 is a link); a form field picks Input label or Input text.
     const accent = Object.entries(sampleAccents).find(([, selector]) =>
       element.matches(selector),
